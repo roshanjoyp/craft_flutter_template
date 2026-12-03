@@ -55,3 +55,6 @@ docs/design/screenshots/
 
 # Nested package build output
 generator/build/
+
+# Browser-automation captures (Playwright MCP)
+.playwright-mcp/
