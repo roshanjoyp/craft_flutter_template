@@ -14,7 +14,7 @@ uses the same tokens documented in `docs/design/README.md`.
 
 | Path | Serves |
 | :--- | :--- |
-| `/` | this `index.html` (plus `og-image.png`, favicon) |
+| `/` | this `index.html` (plus `og-image.png`; the favicon is inline) |
 | `/demo` | the Flutter web build of the template app itself — the project's live demo |
 
 The "Get started" CTAs point to the GitHub repository. Projects are
@@ -28,13 +28,21 @@ configuration. The page has **no demo links** until a demo is actually
 deployed (removed 2026-12-03); add them back to the nav, hero, and bottom CTA
 when it is. Rebuild and redeploy it whenever the template's UI changes.
 
-## Before going live
+## Deploying
 
-- Replace every `https://craft.example.com` placeholder in the `<head>`
-  (canonical, `og:url`, `og:image`, JSON-LD `url`) with the real domain —
-  marked `TODO(deploy)` in the file.
-- Add a real 1200×630 `og-image.png` next to `index.html`.
-- Add a favicon (the page currently relies on the server default).
+`.github/workflows/landing_pages.yml` publishes `index.html` and
+`og-image.png` to GitHub Pages at
+<https://roshanjoyp.github.io/craft_flutter_template/> on every push to
+`main` that touches `landing/` (or by hand from the Actions tab). One-time
+setup: repo **Settings → Pages → Source: GitHub Actions**.
+
+- **Favicon:** inline SVG in the `<head>`, so the page still makes zero
+  extra requests.
+- **Social image:** `og-image.png` (1200×630). It quotes the coverage and
+  module numbers, so re-render it if they change.
+- **Custom domain:** add it under Settings → Pages, then replace the
+  `roshanjoyp.github.io/craft_flutter_template/` URL in the `<head>`
+  (canonical, `og:url`, `og:image`, `twitter:image`, JSON-LD).
 
 ## Keeping it honest
 

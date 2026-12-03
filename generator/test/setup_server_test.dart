@@ -150,6 +150,14 @@ void main() {
         reason: 'the 100% gate is for the template only',
       );
       expect(
+        File(
+          p.join(project.path, '.github', 'workflows', 'landing_pages.yml'),
+        ).existsSync(),
+        isFalse,
+        reason: 'the landing page deploy is for the template only',
+      );
+      expect(Directory(p.join(project.path, 'landing')).existsSync(), isFalse);
+      expect(
         File(p.join(project.path, 'tool', 'coverage.dart')).existsSync(),
         isTrue,
       );

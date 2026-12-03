@@ -31,6 +31,7 @@ const Set<String> kDenyRootPaths = {
   'docs/design',
   'tool/setup_ui.dart',
   '.github/workflows/template_coverage.yml',
+  '.github/workflows/landing_pages.yml',
   'CHANGELOG.md',
 };
 
