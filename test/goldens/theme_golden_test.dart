@@ -96,7 +96,7 @@ void main() {
           child: MaterialApp(
             debugShowCheckedModeBanner: false,
             theme: AppTheme.darkTheme,
-            home: const StartupView(),
+            home: const StartupView(appName: 'Craft'), // pinned across renames
           ),
         ),
       );

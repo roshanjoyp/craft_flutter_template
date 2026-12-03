@@ -17,7 +17,11 @@ void main() {
       tester,
     ) async {
       await tester.pumpWidget(
-        const ProviderScope(child: MaterialApp(home: StartupView())),
+        ProviderScope(
+          // Built at runtime (not const) so the constructor itself executes.
+          // ignore: prefer_const_constructors
+          child: MaterialApp(home: StartupView()),
+        ),
       );
       // Let the post-frame startup logic begin — the status line spins
       // while the splash delay runs.

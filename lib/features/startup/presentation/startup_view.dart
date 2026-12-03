@@ -1,5 +1,6 @@
 import 'package:craft_flutter_template/core/core.dart';
 import 'package:craft_flutter_template/features/startup/presentation/startup_controller.dart';
+import 'package:craft_flutter_template/features/startup/presentation/widgets/startup_header_widget.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -11,8 +12,12 @@ import 'package:go_router/go_router.dart';
 /// services are up, acts as the template's demo hub: a uniform list of
 /// [AppNavTile]s linking to every example feature.
 class StartupView extends ConsumerStatefulWidget {
-  /// Creates a [StartupView].
-  const StartupView({super.key});
+  /// Creates a [StartupView] titled [appName].
+  const StartupView({super.key, this.appName = AppConstants.appName});
+
+  /// The name in the header. Defaults to [AppConstants.appName]; tests
+  /// pass a fixed name so screenshots survive an app rename.
+  final String appName;
 
   @override
   ConsumerState<StartupView> createState() => _StartupViewState();
@@ -54,7 +59,7 @@ class _StartupViewState extends ConsumerState<StartupView> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                _buildHeader(),
+                StartupHeaderWidget(appName: widget.appName),
                 const SizedBox(height: AppConstants.spaceXxl),
                 _buildStatusLine(startup),
                 const SizedBox(height: AppConstants.space3xl),
@@ -64,38 +69,6 @@ class _StartupViewState extends ConsumerState<StartupView> {
           ),
         ),
       ),
-    );
-  }
-
-  /// Monogram mark, app name, and tagline.
-  Widget _buildHeader() {
-    return Column(
-      children: [
-        Container(
-          width: AppConstants.space5xl,
-          height: AppConstants.space5xl,
-          decoration: BoxDecoration(
-            color: AppColors.accent,
-            borderRadius: BorderRadius.circular(AppConstants.radiusLg),
-          ),
-          alignment: Alignment.center,
-          child: AppText.headingLarge(
-            AppConstants.appName.substring(0, 1).toUpperCase(),
-            color: AppColors.textOnAccent,
-          ),
-        ),
-        const SizedBox(height: AppConstants.spaceXl),
-        AppText.headingMedium(
-          AppConstants.appName,
-          textAlign: TextAlign.center,
-        ),
-        const SizedBox(height: AppConstants.spaceXs),
-        AppText.bodySmall(
-          'Clean Riverpod Architecture Flutter Template',
-          color: AppColors.textSecondary,
-          textAlign: TextAlign.center,
-        ),
-      ],
     );
   }
 
