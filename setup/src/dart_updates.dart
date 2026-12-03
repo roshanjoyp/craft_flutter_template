@@ -16,7 +16,7 @@ void updatePubspec(String oldDartPkg, String newDartPkg) {
 }
 
 /// Replaces the pubspec `description` (the template ships a folded
-/// multi-line one) with the buyer's single-line [newDescription].
+/// multi-line one) with the new single-line [newDescription].
 void updatePubspecDescription(String newDescription) {
   updateFile('pubspec.yaml', (content) {
     return content.replaceFirst(

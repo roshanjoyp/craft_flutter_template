@@ -1,6 +1,13 @@
 # Production Roadmap — craft_flutter_template
 
-_Created: 2026-07-08 — updated: 2026-07-09 — status: planning_
+_Created: 2026-07-08 — updated: 2026-12-03 — status: open-source pivot_
+
+> **2026-12-03 — direction change.** CRAFT is no longer a paid product. It
+> is a free, MIT-licensed public template. Generation runs on the user's own
+> machine through a local setup page (`dart run tool/setup_ui.dart`); see
+> `LOCAL_SETUP_UI_PLAN.md`. The paid listing work (Phase 7) and the hosted
+> generator, payments, and license work (rest of Phase 9) are **dropped** and
+> replaced by Phase 10 below. The sections that follow are kept as history.
 
 ## Product vision (two tiers)
 
@@ -123,11 +130,11 @@ produces are exactly what the v2 generator consumes later.
 - [x] Decide license/pricing model: single-app vs. multi-app license text (current LICENSE is for the open repo; a sold template needs its own terms) (2026-07-18: **tiered Personal + Team** — Personal: one developer, unlimited End Products incl. client work; Team: one organization, unlimited developers/products. Terms in `LICENSE_COMMERCIAL.md`; the generator pipeline now writes it as the generated project's `LICENSE` (MIT never reaches buyers) with a drift guard in template_integrity_test. CodeCanyon sales stay under Envato's own license; price points deferred to the Phase 7 listings)
 - [x] Demo app build (web demo or Play Store internal track) linked from the listing (2026-07-18: **web demo** — `flutter build web --base-href /demo/` from the repo root (plain `main.dart` = dev flavor on stub services, no Firebase/RevenueCat config needed), mounted at `/demo` alongside the landing page; deployment table + rebuild notes in `landing/README.md`, landing nav/hero/bottom-CTA now link to it. Build verified locally incl. boot in headless Chrome. Play internal track deliberately skipped for launch — store friction without listing value; revisit post-launch if buyers ask)
 
-## Phase 7 — Listing & launch (not code, but on the critical path)
+## Phase 7 — Listing & launch — **dropped 2026-12-03** (see Phase 10)
 
-- [ ] CodeCanyon listing: title/keywords, gallery images, feature bullets, docs bundle
-- [ ] Gumroad listing at a higher price point (own-channel margin)
-- [ ] Launch posts: r/FlutterDev, Flutter Community Discord, X — build-in-public thread doubles as marketing
+- [~] ~~CodeCanyon listing~~ — not a paid product anymore
+- [~] ~~Gumroad listing~~ — not a paid product anymore
+- Launch posts moved to Phase 10
 
 ---
 
@@ -164,9 +171,23 @@ the modules must exist first.
   section arguing why each feature is required for a shipping app;
   `landing/` denied in generator staging; deploy notes in
   `landing/README.md` — domain placeholders marked TODO(deploy))
-- [ ] Generator service on Cloud Run: private template baked into the image; receives config + payment proof, generates, uploads zip, returns short-lived signed URL
-- [ ] Payments — v1: Gumroad license key verified via Gumroad API (zero payment code); v2: Stripe Checkout + webhook minting download tokens (own margin, license enforcement)
-- [ ] Regeneration/re-download policy for paid configs (license key → stored config)
+- [~] ~~Generator service on Cloud Run~~ — dropped 2026-12-03: generation runs locally via `tool/setup_ui.dart`
+- [~] ~~Payments~~ — dropped 2026-12-03 (open source)
+- [~] ~~Regeneration/re-download policy~~ — dropped 2026-12-03 (users regenerate locally at will)
+- [x] Local setup page replacing the hosted configurator (2026-12-03: `generator/web/setup.html` + loopback server in `generator/lib/src/setup_server/`, folder output, live progress; Flutter `configurator/` retired)
+
+---
+
+## Phase 10 — Open-source launch
+
+- [x] MIT only: commercial license and the generator's license swap removed (2026-12-03)
+- [x] README leads with the setup page; landing page CTAs point to GitHub (2026-12-03)
+- [ ] Generated-project `CLAUDE.md`: strip template-maintainer sections (§10a generator markers, §13 landing/setup exceptions) so AI agents in generated apps get rules that apply to them
+- [ ] CONTRIBUTING.md + issue/PR templates
+- [ ] Move private material out of the repo before it goes public (job posting, plugin_pos handoff); scan history for secrets
+- [ ] Owner: flip the repo to public and enable GitHub's "Template repository" setting
+- [ ] Optional: rename the repository (`antigrav_flutter_template` → e.g. `craft`) — update README, landing page, and generated README links together
+- [ ] Launch posts: r/FlutterDev, Flutter Community Discord, X
 
 ---
 
@@ -178,11 +199,11 @@ monetization/push, then CI, then the guidance layer, then packaging.
 Phases 1–4 are each roughly a focused day or two of work with AI assistance.
 
 **v2:** Phase 8 → 9 after v1 Phases 1–3 are done (guidance layer Phase 5
-should also land first, since Phase 8 consumes its manifests). Configurator +
-Cloud Run + payments is roughly a week on top of a working generator.
+should also land first, since Phase 8 consumes its manifests). Superseded on
+2026-12-03 by the open-source pivot: Phase 10 is next.
 
 ## Out of scope (deliberately)
 
-- Additional backends (Supabase, Appwrite) — good future upsell ("backend adapters"); the module architecture is designed so they slot in later, but not needed for v1/v2 launch
-- Second state-management/routing flavor (Bloc, auto_route) — see locked-in opinions; possible paid expansion, never a launch goal
+- Additional backends (Supabase, Appwrite) — good future contribution ("backend adapters"); the module architecture is designed so they slot in later, but not needed for v1/v2 launch
+- Second state-management/routing flavor (Bloc, auto_route) — see locked-in opinions; possible future addition, never a launch goal
 - More example features — one excellent Firestore feature beats five shallow ones

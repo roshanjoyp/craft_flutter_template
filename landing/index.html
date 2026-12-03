@@ -8,20 +8,20 @@
        everywhere in this head block (canonical, og:url, og:image, JSON-LD),
        and drop a real 1200x630 og-image.png next to this file. -->
   <title>CRAFT — Clean Riverpod Architecture Flutter Template</title>
-  <meta name="description" content="Production-grade Flutter starter template: clean architecture, Riverpod codegen, Firebase auth, RevenueCat paywall, push notifications, 181 tests at 81% coverage, and a doctor CLI that verifies your setup. Configure your modules and download only what you chose.">
+  <meta name="description" content="Production-grade Flutter starter template: clean architecture, Riverpod codegen, Firebase auth, RevenueCat paywall, push notifications, 182 tests at 74% line coverage, and a doctor CLI that verifies your setup. Free and open source (MIT): clone it, pick your modules in a local setup page, and generate only what you chose.">
   <link rel="canonical" href="https://craft.example.com/">
   <meta name="theme-color" content="#17181c">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="CRAFT">
   <meta property="og:title" content="CRAFT — Clean Riverpod Architecture Flutter Template">
-  <meta property="og:description" content="Pick your modules. Download a Flutter codebase containing only what you chose — architecture, tests, docs, and a doctor that verifies your setup.">
+  <meta property="og:description" content="Free and open source. Pick your modules and generate a Flutter codebase containing only what you chose — architecture, tests, docs, and a doctor that verifies your setup.">
   <meta property="og:url" content="https://craft.example.com/">
   <meta property="og:image" content="https://craft.example.com/og-image.png">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="CRAFT — Clean Riverpod Architecture Flutter Template">
-  <meta name="twitter:description" content="Configure a production-grade Flutter app: clean architecture, Riverpod, tested modules, and a setup doctor. Download only what you chose.">
+  <meta name="twitter:description" content="Configure a production-grade Flutter app: clean architecture, Riverpod, tested modules, and a setup doctor. Free and open source (MIT).">
   <meta name="twitter:image" content="https://craft.example.com/og-image.png">
 
   <script type="application/ld+json">
@@ -32,7 +32,9 @@
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "iOS, Android, Web, macOS, Windows, Linux",
     "url": "https://craft.example.com/",
-    "description": "A configurable production-grade Flutter starter template. Clean architecture per feature, Riverpod code generation, Firebase auth, RevenueCat subscriptions, FCM push, onboarding — composed per order, with 181 committed tests and a setup-verifying doctor CLI.",
+    "isAccessibleForFree": true,
+    "license": "https://opensource.org/licenses/MIT",
+    "description": "A free, open-source, configurable production-grade Flutter starter template. Clean architecture per feature, Riverpod code generation, Firebase auth, RevenueCat subscriptions, FCM push, onboarding — composed per project, with 182 committed tests and a setup-verifying doctor CLI.",
     "softwareHelp": {
       "@type": "CreativeWork",
       "name": "CRAFT guide and setup documentation"
@@ -79,8 +81,8 @@
 
     .micro {
       font-family: Futura, "Century Gothic", "Trebuchet MS", sans-serif;
-      font-size: 0.625rem;
-      letter-spacing: 0.42em;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--muted);
     }
@@ -89,7 +91,7 @@
     .sec-head { text-align: center; margin-bottom: clamp(64px, 8vw, 104px); }
     .sec-head .num {
       font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
-      font-size: 0.6875rem; color: var(--muted); letter-spacing: 0.2em;
+      font-size: 0.8125rem; color: var(--muted); letter-spacing: 0.2em;
       display: block; margin-bottom: 22px;
     }
     .sec-head h2 {
@@ -102,15 +104,15 @@
     }
     .sec-head .lede {
       color: var(--muted); max-width: 52ch; margin: 24px auto 0;
-      font-size: 0.9375rem; line-height: 1.8;
+      font-size: 1.0625rem; line-height: 1.8;
     }
 
     .btn {
       display: inline-block;
       background: var(--fg); color: var(--bg);
       font-family: Futura, "Century Gothic", "Trebuchet MS", sans-serif;
-      font-size: 0.6875rem; font-weight: 600;
-      letter-spacing: 0.3em; text-transform: uppercase;
+      font-size: 0.8125rem; font-weight: 600;
+      letter-spacing: 0.2em; text-transform: uppercase;
       padding: 15px 34px 14px 36px;
       border: 1px solid var(--fg); cursor: pointer;
       text-decoration: none;
@@ -130,7 +132,7 @@
     nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 80px; }
     .logo {
       font-family: Futura, "Century Gothic", "Trebuchet MS", sans-serif;
-      font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.18em;
+      font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.18em;
       line-height: 1.25; text-decoration: none;
       border: 1px solid var(--fg);
       padding: 6px 8px 5px 9px;
@@ -139,7 +141,7 @@
     nav ul { display: flex; gap: 44px; list-style: none; margin: 0; padding: 0; }
     nav ul a {
       font-family: Futura, "Century Gothic", "Trebuchet MS", sans-serif;
-      font-size: 0.625rem; letter-spacing: 0.32em; text-transform: uppercase;
+      font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
       text-decoration: none; color: var(--muted);
     }
     nav ul a:hover { color: var(--fg); }
@@ -165,13 +167,13 @@
     }
     .hero-stack .acro {
       font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
-      font-size: 0.6875rem; letter-spacing: 0.18em;
+      font-size: 0.8125rem; letter-spacing: 0.18em;
       color: var(--muted);
       display: block; margin-bottom: 8px;
     }
     .hero-stack .acro b { color: var(--fg); font-weight: 700; }
     .hero-stack .line {
-      color: var(--muted); font-size: 0.9375rem; max-width: 46ch;
+      color: var(--muted); font-size: 1.0625rem; max-width: 46ch;
       line-height: 1.8;
       margin: 32px auto 56px;
     }
@@ -201,8 +203,9 @@
     }
     .metrics .lbl {
       font-family: Futura, "Century Gothic", "Trebuchet MS", sans-serif;
-      font-size: 0.5625rem; letter-spacing: 0.3em; text-transform: uppercase;
+      font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
       color: var(--muted);
+      display: block; text-wrap: balance;
     }
     @media (max-width: 720px) {
       .metrics { grid-template-columns: repeat(2, 1fr); }
@@ -217,7 +220,7 @@
     }
     .compare-legend span {
       font-family: Futura, "Century Gothic", "Trebuchet MS", sans-serif;
-      font-size: 0.5625rem; letter-spacing: 0.32em; text-transform: uppercase;
+      font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
       color: var(--muted);
     }
     .cmp {
@@ -228,12 +231,12 @@
     .cmp:last-of-type { border-bottom: 1px solid var(--line); }
     .cmp h3 {
       font-family: Futura, "Century Gothic", "Trebuchet MS", sans-serif;
-      font-weight: 500; font-size: 0.75rem;
+      font-weight: 500; font-size: 0.875rem;
       letter-spacing: 0.22em; text-transform: uppercase;
       margin: 0; line-height: 1.8;
     }
-    .cmp .them { color: var(--muted); font-size: 0.875rem; line-height: 1.75; margin: 0; }
-    .cmp .us { font-size: 0.875rem; line-height: 1.75; margin: 0; }
+    .cmp .them { color: var(--muted); font-size: 1rem; line-height: 1.75; margin: 0; }
+    .cmp .us { font-size: 1rem; line-height: 1.75; margin: 0; }
     .cmp .us b { font-weight: 600; }
     .cmp-mobile-lbl { display: none; }
     @media (max-width: 860px) {
@@ -243,7 +246,7 @@
       .cmp-mobile-lbl {
         display: block;
         font-family: Futura, "Century Gothic", "Trebuchet MS", sans-serif;
-        font-size: 0.5rem; letter-spacing: 0.3em; text-transform: uppercase;
+        font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
         color: var(--muted); margin-bottom: 6px;
       }
     }
@@ -251,7 +254,7 @@
     /* ============ Modules ============ */
     .group-label {
       font-family: Futura, "Century Gothic", "Trebuchet MS", sans-serif;
-      font-size: 0.5625rem; letter-spacing: 0.34em; text-transform: uppercase;
+      font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
       color: var(--muted);
       margin: 60px 0 0; padding-bottom: 16px;
     }
@@ -272,20 +275,20 @@
     .mod.core .tick { background: transparent; box-shadow: none; border-color: var(--muted); }
     .mod .name {
       font-family: Futura, "Century Gothic", "Trebuchet MS", sans-serif;
-      font-weight: 500; font-size: 0.8125rem;
+      font-weight: 500; font-size: 0.9375rem;
       letter-spacing: 0.18em; text-transform: uppercase;
     }
-    .mod .desc { color: var(--muted); font-size: 0.875rem; line-height: 1.7; margin-top: 7px; display: block; }
+    .mod .desc { color: var(--muted); font-size: 1rem; line-height: 1.7; margin-top: 7px; display: block; }
     .mod .deps {
       font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
-      font-size: 0.625rem; color: var(--muted); margin-top: 14px; display: block;
+      font-size: 0.75rem; color: var(--muted); margin-top: 14px; display: block;
       letter-spacing: 0.02em;
     }
     .mod .deps span { border: 1px solid var(--line); padding: 3px 9px; margin-right: 8px; display: inline-block; margin-bottom: 6px; }
     .modules-cta { text-align: center; margin-top: 64px; }
     .modules-cta .note {
       font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
-      font-size: 0.625rem; color: var(--muted); display: block; margin-top: 20px;
+      font-size: 0.75rem; color: var(--muted); display: block; margin-top: 20px;
     }
 
     /* ============ Essentials — the light band ============ */
@@ -307,11 +310,11 @@
     @media (hover: hover) { .ess:hover > div:not(:hover) { opacity: 0.45; } }
     .ess h3 {
       font-family: Futura, "Century Gothic", "Trebuchet MS", sans-serif;
-      font-weight: 500; font-size: 0.75rem;
-      letter-spacing: 0.26em; text-transform: uppercase;
+      font-weight: 500; font-size: 0.875rem;
+      letter-spacing: 0.2em; text-transform: uppercase;
       margin: 0 0 16px;
     }
-    .ess p { color: var(--band-muted); font-size: 0.875rem; line-height: 1.75; margin: 0; }
+    .ess p { color: var(--band-muted); font-size: 1rem; line-height: 1.75; margin: 0; }
     .ess p b { color: var(--band-fg); font-weight: 600; }
     .ess code {
       font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
@@ -328,16 +331,16 @@
     .how > div:first-child { border-left: none; }
     .how .n {
       font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
-      font-size: 0.6875rem; color: var(--muted); letter-spacing: 0.2em;
+      font-size: 0.8125rem; color: var(--muted); letter-spacing: 0.2em;
       display: block; margin-bottom: 24px;
     }
     .how h3 {
       font-family: Futura, "Century Gothic", "Trebuchet MS", sans-serif;
-      font-weight: 500; font-size: 0.8125rem;
-      letter-spacing: 0.3em; text-transform: uppercase;
+      font-weight: 500; font-size: 0.9375rem;
+      letter-spacing: 0.2em; text-transform: uppercase;
       margin: 0 0 18px; padding-left: 0.3em;
     }
-    .how p { color: var(--muted); font-size: 0.875rem; line-height: 1.75; margin: 0; }
+    .how p { color: var(--muted); font-size: 1rem; line-height: 1.75; margin: 0; }
     .how code {
       font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
       font-size: 0.85em; border: 1px solid var(--line); padding: 1px 5px;
@@ -360,11 +363,11 @@
     @media (hover: hover) { .inside:hover > div:not(:hover) { opacity: 0.4; } }
     .inside h3 {
       font-family: Futura, "Century Gothic", "Trebuchet MS", sans-serif;
-      font-weight: 500; font-size: 0.75rem;
-      letter-spacing: 0.26em; text-transform: uppercase;
+      font-weight: 500; font-size: 0.875rem;
+      letter-spacing: 0.2em; text-transform: uppercase;
       margin: 0 0 16px;
     }
-    .inside p { color: var(--muted); font-size: 0.875rem; line-height: 1.75; margin: 0; }
+    .inside p { color: var(--muted); font-size: 1rem; line-height: 1.75; margin: 0; }
     .inside code { font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 0.85em; }
     @media (max-width: 800px) { .inside { grid-template-columns: 1fr; } }
 
@@ -390,22 +393,20 @@
       <li><a href="#essentials">Essentials</a></li>
       <li><a href="#process">Process</a></li>
       <li><a href="#inside">Inside</a></li>
-      <li><a href="/demo">Demo</a></li>
     </ul>
-    <a class="btn ghost" href="/configure" style="padding: 10px 20px 9px 24px;">Configure</a>
+    <a class="btn ghost" href="https://github.com/roshanjoyp/antigrav_flutter_template" style="padding: 10px 20px 9px 24px;">GitHub</a>
   </div>
 </nav>
 
 <header class="hero">
   <div class="hero-stack wrap">
-    <span class="micro kicker">Flutter starter — configured, not cloned</span>
+    <span class="micro kicker">Flutter starter — free and open source</span>
     <h1>CRAFT</h1>
     <p class="acro" aria-label="CRAFT stands for Clean Riverpod Architecture Flutter Template"><b>C</b>LEAN&ensp;·&ensp;<b>R</b>IVERPOD&ensp;·&ensp;<b>A</b>RCHITECTURE&ensp;·&ensp;<b>F</b>LUTTER&ensp;·&ensp;<b>T</b>EMPLATE</p>
-    <p class="line">Pick your modules. Download a production-grade Flutter codebase
-    containing only what you chose — architecture, tests, docs, and a doctor
-    that verifies your setup.</p>
-    <a class="btn" href="/configure">Configure your app</a>
-    <a class="btn ghost" href="/demo" style="margin-left: 14px;">Live demo</a>
+    <p class="line">Free and open source. Pick your modules and generate a
+    production-grade Flutter codebase containing only what you chose —
+    architecture, tests, docs, and a doctor that verifies your setup.</p>
+    <a class="btn" href="#start">Get started</a>
   </div>
   <span class="scrolltag micro" aria-hidden="true">Scroll</span>
 </header>
@@ -413,9 +414,9 @@
 <div class="wrap">
   <div class="metrics" role="list" aria-label="Template numbers">
     <div role="listitem"><span class="num">04</span><span class="lbl">Optional modules</span></div>
-    <div role="listitem"><span class="num">181</span><span class="lbl">Committed tests · 81% coverage</span></div>
+    <div role="listitem"><span class="num">182</span><span class="lbl">Committed tests · 74% coverage</span></div>
     <div role="listitem"><span class="num">12</span><span class="lbl">Module combos compile-verified</span></div>
-    <div role="listitem"><span class="num">01</span><span class="lbl">Command to running app</span></div>
+    <div role="listitem"><span class="num">01</span><span class="lbl">Command to set up your app</span></div>
   </div>
 </div>
 
@@ -441,8 +442,8 @@
       integration hardwired into one codebase. Your first week is spent ripping
       out the chat demo, the second state manager, and the Firebase calls you
       never asked for.</p>
-      <p class="us"><span class="cmp-mobile-lbl">Craft</span>The configurator
-      composes your download from the modules you picked — files, dependencies,
+      <p class="us"><span class="cmp-mobile-lbl">Craft</span>The generator
+      composes your project from the modules you picked — files, dependencies,
       and setup steps are pruned together. <b>Zero dead code ships.</b></p>
     </div>
     <div class="cmp">
@@ -450,8 +451,8 @@
       <p class="them"><span class="cmp-mobile-lbl">The usual template</span>"Well
       tested" as a listing bullet; no <code class="mono">test/</code> directory
       in the zip. You inherit refactoring risk on day one.</p>
-      <p class="us"><span class="cmp-mobile-lbl">Craft</span><b>181 unit, widget,
-      and golden tests at 81% line coverage</b>, committed and written as the
+      <p class="us"><span class="cmp-mobile-lbl">Craft</span><b>182 unit, widget,
+      and golden tests at 74% line coverage</b>, committed and written as the
       pattern to copy for your own features — provider overrides included.</p>
     </div>
     <div class="cmp">
@@ -503,8 +504,8 @@
       <span class="num">.02</span>
       <h2 id="modules-title">Choose what ships</h2>
       <p class="lede">Every module sits behind the same interfaces, so they
-      compose cleanly. Configure a build and watch the file tree, dependencies,
-      and setup steps follow your selection live.</p>
+      compose cleanly. The local setup page previews the file tree,
+      dependencies, and setup steps as you pick.</p>
     </div>
 
     <p class="group-label">Always included</p>
@@ -571,8 +572,8 @@
     </div>
 
     <div class="modules-cta">
-      <a class="btn" href="/configure">Open the configurator</a>
-      <span class="note">// live preview: file tree · pubspec.yaml · setup steps</span>
+      <a class="btn" href="#start">Get started</a>
+      <span class="note">// dart run tool/setup_ui.dart</span>
     </div>
   </div>
 </section>
@@ -645,9 +646,9 @@
       <div>
         <span class="n">.01</span>
         <h3>Configure</h3>
-        <p>Toggle modules and name your app <a href="/configure">in the
-        configurator</a>. The preview shows exactly what your zip will
-        contain — files, dependencies, setup steps.</p>
+        <p>Clone the repo and run <code>dart run tool/setup_ui.dart</code>.
+        A local page lets you name your app and toggle modules, previewing
+        the files, dependencies, and setup steps you'll get.</p>
       </div>
       <div>
         <span class="n">.02</span>
@@ -671,7 +672,7 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="num">.05</span>
-      <h2 id="inside-title">In every download</h2>
+      <h2 id="inside-title">In every project</h2>
       <p class="lede">Opinionated where it matters. One state management, one
       router, one way to handle errors — every generated app reads the
       same way.</p>
@@ -681,8 +682,8 @@
       <div><h3>Riverpod + go_router</h3><p>Code-generated providers and typed routing. No flavor menu of state managers — one good way, documented.</p></div>
       <div><h3>Result-typed errors</h3><p>Every repository returns <code>Result&lt;T&gt;</code>. Failures are values, not surprises three layers up.</p></div>
       <div><h3>Service layer</h3><p>Logging, analytics, crash reporting, storage, permissions, connectivity, HTTP networking — behind interfaces with stub and real implementations, swappable per backend.</p></div>
-      <div><h3>Tests that exist</h3><p>181 tests, 81% line coverage: unit, widget, provider, and golden tests, written as the pattern for your own features.</p></div>
-      <div><h3>Guide + doctor</h3><p>Buyer-facing walkthroughs with no chapters for modules you didn't take, plus a setup doctor and a production-readiness checklist.</p></div>
+      <div><h3>Tests that exist</h3><p>182 tests, 74% line coverage: unit, widget, provider, and golden tests, written as the pattern for your own features.</p></div>
+      <div><h3>Guide + doctor</h3><p>Walkthroughs for the codebase, setup guides only for the modules you chose, plus a setup doctor and a production-readiness checklist.</p></div>
     </div>
   </div>
 </section>
@@ -692,17 +693,17 @@
     <div class="sec-head">
       <span class="num">.06</span>
       <h2>Skip the first three weeks</h2>
-      <p class="lede">Configure once, download, run the doctor, ship features.</p>
+      <p class="lede">Clone, pick your modules, run the doctor, ship features.</p>
+      <p class="lede"><code class="mono" style="word-break: break-all;">git clone https://github.com/roshanjoyp/antigrav_flutter_template.git craft &amp;&amp; cd craft &amp;&amp; dart run tool/setup_ui.dart</code></p>
     </div>
-    <a class="btn" href="/configure">Configure your app</a>
-    <a class="btn ghost" href="/demo" style="margin-left: 14px;">Live demo</a>
+    <a class="btn" href="https://github.com/roshanjoyp/antigrav_flutter_template">View on GitHub</a>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
     <span class="micro">Craft — Clean Riverpod Architecture Flutter Template</span>
-    <span class="micro">The configurator at <a href="/configure">/configure</a> was built with the template</span>
+    <span class="micro">MIT licensed · <a href="https://github.com/roshanjoyp/antigrav_flutter_template">Source on GitHub</a></span>
   </div>
 </footer>
 

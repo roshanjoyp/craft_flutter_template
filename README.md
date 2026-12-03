@@ -25,7 +25,7 @@ setup** — then you flip on Firebase, payments, or push when you're ready.
 | Push module | FCM tokens, foreground/background handlers, notification-tap deep links |
 | Verification | `tool/doctor.dart` static checks, debug-only Setup Status screen (runtime checks), git-tracked production-readiness checklist |
 | Docs | `guide/` walkthroughs + full architecture/setup reference in `docs/` |
-| Tests | 181 unit/widget/golden tests with reusable override patterns |
+| Tests | 182 unit/widget/golden tests (74% line coverage) with reusable override patterns |
 
 Every module ships **disabled** behind a single config switch
 (`FirebaseConfig.enabled`, `RevenueCatConfig.enabled`) with stub
@@ -34,20 +34,45 @@ implementations bound by default — the app runs offline out of the box.
 ## Quick start
 
 ```bash
-# 1. Clone (or unzip) as your app's folder name
-git clone <repo-url> your_app && cd your_app
+git clone https://github.com/roshanjoyp/antigrav_flutter_template.git craft
+cd craft
+dart run tool/setup_ui.dart
+```
 
-# 2. Rename everything — app name, description, package/bundle ids,
-#    across Android, iOS, web, Linux, Windows, macOS, Dart, and docs
-dart setup/setup.dart
+Your browser opens a local setup page. Name your app, set its package
+id, pick the modules you want, and click **Generate**. CRAFT builds a
+new project folder next to the template containing only what you chose
+(renamed, with unused modules removed, and checked with
+`flutter analyze`), then shows you how to run it. Nothing leaves your
+machine.
 
-# 3. Install and generate
-flutter pub get
-dart run build_runner build --delete-conflicting-outputs
-
-# 4. Run — pick an environment (dev / staging / prod)
+```bash
+cd ../my_app
 flutter run --flavor dev -t lib/main_dev.dart
 ```
+
+<details>
+<summary>Prefer the terminal (or using an AI coding agent)?</summary>
+
+Write the choices as JSON and run the same generator directly:
+
+```bash
+cat > my_app.json <<'JSON'
+{
+  "appName": "My App",
+  "packageId": "com.example.myapp",
+  "description": "A production-grade Flutter app built on CRAFT.",
+  "modules": { "firebase": true, "revenuecat": false, "push": false, "onboarding": true }
+}
+JSON
+cd generator && dart pub get
+dart run craft_generator:generate --config ../my_app.json --out-dir ../../my_app
+```
+
+Or keep every module and just rename this checkout in place with
+`dart setup/setup.dart`.
+
+</details>
 
 Each flavor gets its own application id (`.dev` / `.stg` suffix) and
 launcher label, so all three environments install side by side. Desktop
@@ -135,10 +160,15 @@ the exact folder layout, codegen, routing, and test pattern.
 - Flutter 3.41+ (stable) / Dart 3.10+
 - Platform toolchains for the targets you ship (Xcode, Android SDK, …)
 
+## Contributing
+
+Issues and pull requests are welcome. Before opening a PR, run
+`flutter analyze`, `flutter test`, and, if you touched module wiring,
+`cd generator && dart test && dart run craft_generator:verify_matrix
+--tier quick`. Read [CLAUDE.md](CLAUDE.md) for the project conventions.
+
 ## License
 
-See [LICENSE](LICENSE). Purchased and generated copies ship the CRAFT
-Commercial License in that file — two tiers: **Personal** (one
-developer, unlimited apps) and **Team** (one organization, unlimited
-developers and apps). Copies bought on CodeCanyon are governed by the
-Envato Market License instead.
+[MIT](LICENSE). Use it for personal and commercial apps. Apps generated
+from CRAFT keep this license for the template code; your own code is
+yours to license however you like.

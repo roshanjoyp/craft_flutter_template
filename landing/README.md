@@ -15,17 +15,18 @@ uses the same tokens documented in `docs/design/README.md`.
 | Path | Serves |
 | :--- | :--- |
 | `/` | this `index.html` (plus `og-image.png`, favicon) |
-| `/configure` | the Flutter web build of `configurator/` (`flutter build web` output) |
-| `/demo` | the Flutter web build of the template app itself — the listing's live demo |
+| `/demo` | the Flutter web build of the template app itself — the project's live demo |
 
-Every CTA on the page links to `/configure`; the configurator's own base href
-must be set accordingly (`flutter build web --base-href /configure/`).
+The "Get started" CTAs point to the GitHub repository. Projects are
+generated locally (`dart run tool/setup_ui.dart`), so there is no hosted
+configurator to deploy.
 
 The demo is built from the repo root with
 `flutter build web --base-href /demo/` — the plain `lib/main.dart` entry, so
 it runs the dev flavor on stub services and needs no Firebase or RevenueCat
-configuration. The nav "Demo", hero and bottom-CTA "Live demo" buttons link
-to it. Rebuild and redeploy it whenever the template's UI changes.
+configuration. The page has **no demo links** until a demo is actually
+deployed (removed 2026-12-03); add them back to the nav, hero, and bottom CTA
+when it is. Rebuild and redeploy it whenever the template's UI changes.
 
 ## Before going live
 
@@ -38,11 +39,13 @@ to it. Rebuild and redeploy it whenever the template's UI changes.
 ## Keeping it honest
 
 The copy states checkable facts: 4 optional modules
-(`generator/lib/src/module_registry.dart`), 168 tests / 81% line coverage
-(`flutter test`, README feature matrix), 12 verified module combinations
+(`generator/lib/src/module_registry.dart`), 182 tests / 74% line coverage
+(`flutter test --coverage`, excluding `*.g.dart` / `*.freezed.dart`; README
+feature matrix), 12 verified module combinations
 (`dart run craft_generator:verify_matrix --tier full`). If any of those
-numbers change, update the metrics row and the "Why this one" /
-"In every download" sections here too.
+numbers change, update the metrics row, the meta/JSON-LD descriptions, and
+the "Why this one" / "In every project" sections here too. Last checked
+2026-12-03.
 
 This directory is product-internal: `generator/lib/src/staging.dart` denies
 `landing/` so it never ships inside generated project zips.

@@ -1,6 +1,6 @@
 /// Command-line options for non-interactive setup runs.
 ///
-/// The generator (and scripted buyers) call the rename with flags; any
+/// The generator (and scripted setups) call the rename with flags; any
 /// value not supplied by a flag falls back to the interactive prompt,
 /// so `dart setup/setup.dart` with no arguments behaves as before.
 library;

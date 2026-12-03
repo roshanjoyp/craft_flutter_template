@@ -48,7 +48,7 @@ String promptDisplayName() {
 
 /// Repeatedly prompts until a pubspec description of 10–180 characters
 /// is entered. Replaces the template's own description so stores,
-/// tooling, and the readiness checklist see the buyer's app, not CRAFT.
+/// tooling, and the readiness checklist see the developer's app, not CRAFT.
 String promptDescription() {
   while (true) {
     final input = prompt('One-line app description (for pubspec.yaml): ');

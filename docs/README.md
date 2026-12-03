@@ -29,6 +29,6 @@ All project documentation, organised by purpose. `README.md` and
 
 | Document | Purpose |
 | :--- | :--- |
-| [PRODUCTION_ROADMAP.md](planning/PRODUCTION_ROADMAP.md) | The v1 template / v2 configurator product roadmap and progress |
+| [PRODUCTION_ROADMAP.md](planning/PRODUCTION_ROADMAP.md) | Roadmap and progress |
 | [PROJECT_AUDIT.md](planning/PROJECT_AUDIT.md) | Point-in-time audit of project structure and quality |
 | [CONTEXT.md](planning/CONTEXT.md) | Project context and agent manual |

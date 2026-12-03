@@ -4,7 +4,7 @@ _Started: 2026-08-13 — status: in progress_
 
 CRAFT's first use as a real starting point rather than a self-test. The
 build is a lightweight POS + manager app pair on a shared Firestore
-backend (see `docs/plugin_promotions_job_posting.md`), generated through
+backend (the brief and build handoff now live in the `plugin_pos` repo's `docs/`), generated through
 the real `craft_generator` pipeline rather than hand-copied.
 
 Everything that caused friction is recorded here. Policy for this run:

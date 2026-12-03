@@ -108,10 +108,10 @@ These rules apply to every task in this project without exception.
   `dart run craft_generator:verify_matrix --tier quick` enforce this —
   run both after touching module wiring.
 
-## 11. setup.sh Awareness
+## 11. Setup Tooling Awareness
 
-- This project uses a `setup.sh` (Node.js based) configurator that scaffolds features based on developer choices.
-- Never manually wire or remove features that `setup.sh` is responsible for.
+- New apps are created through the local setup page (`dart run tool/setup_ui.dart` → `generator/web/setup.html`), which drives the `craft_generator` pipeline; `dart setup/setup.dart` renames a checkout in place.
+- Never manually wire or remove module features that the generator is responsible for — use the module markers (§10a).
 - If a file is marked with the comment `// SETUP_MANAGED` at the top, do not modify its structure without developer instruction.
 
 ---
@@ -136,6 +136,9 @@ would require renaming all public identifiers, breaking all consumers:
   (single-file HTML mockup by design; not shipped code)
 - `landing/index.html` — deployed static landing page (single-file by design:
   zero external requests for SEO/Core Web Vitals; not part of the Flutter app)
+- `generator/web/setup.html` — local setup page (single-file by design: served
+  as-is by the setup server, zero external requests; not shipped in generated
+  apps)
 
 No other files may exceed 200 lines without explicit developer approval and
 documentation here.

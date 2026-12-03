@@ -1,9 +1,10 @@
 # Configurator design reference
 
-`configurator_mockup.html` is the approved UI mockup for the v2 web
-configurator (roadmap Phase 9). It is a self-contained interactive HTML page —
-open it directly in a browser. It exists as the design source of truth for the
-future Flutter web build; it is **not** shipped anywhere.
+`configurator_mockup.html` is the approved UI mockup the CRAFT pages are
+designed from. It is a self-contained interactive HTML page — open it
+directly in a browser. It is the design source of truth for the landing page
+(`landing/index.html`) and the local setup page (`generator/web/setup.html`);
+it is **not** shipped anywhere.
 
 Live copy (same file, hosted): https://claude.ai/code/artifact/ec5c772c-3378-4191-8723-029455544406
 
@@ -82,5 +83,8 @@ from `generator/lib/src/module_registry.dart` (firebase, revenuecat, push,
 onboarding), not the aspirational seven in this mockup; the mockup's theme
 preset row is likewise not in the app until the generator supports presets.
 
-The Flutter implementation lives at `configurator/` (Phase 9); a drift-guard
-test there keeps its catalogue in lock-step with the generator registry.
+The working implementation is the local setup page,
+`generator/web/setup.html`. It renders modules from the generator's own
+catalogue (`generator/lib/src/module_catalogue.dart`), so it cannot drift from
+the registry. (An earlier Flutter web configurator was retired on 2026-12-03,
+when CRAFT went open source and generation moved on-device.)

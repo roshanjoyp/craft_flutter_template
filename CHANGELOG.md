@@ -10,11 +10,27 @@ fixes the patch. `pubspec.yaml`'s `version:` tracks the template release.
 
 ### Added
 
-- **Commercial license (Personal / Team tiers).**
-  `LICENSE_COMMERCIAL.md` holds the terms for Gumroad/direct sales; the
-  generator now ships it as the `LICENSE` of every generated project so
-  buyers never receive the repo's MIT text. Drift-guarded in
-  `generator/test/template_integrity_test.dart`.
+- **Local setup page.** `dart run tool/setup_ui.dart` opens a browser
+  page for naming the app, picking modules, and generating a
+  ready-to-open project folder (optionally also a zip). It runs the real
+  generator pipeline on a loopback-only server that requires a
+  per-session token. The page is `generator/web/setup.html`; the server
+  is `generator/lib/src/setup_server/`.
+- Generator: `--out-dir` writes a project folder (alongside or instead of
+  `--out` zip); progress streams live; generated projects get their own
+  README instead of CRAFT's.
+
+### Changed
+
+- **CRAFT is now free and open source (MIT).** The commercial license,
+  and the generator step that swapped it into generated projects, are
+  removed. Generated projects keep the MIT `LICENSE`.
+
+### Removed
+
+- The Flutter web configurator (`configurator/`). Its job is now done by
+  the local setup page, which reads the generator's catalogue directly.
+
 - **Live demo deployment.** The template app's web build mounts at
   `/demo` next to the landing page (`flutter build web --base-href
   /demo/`, dev flavor on stub services); the landing page nav, hero,
