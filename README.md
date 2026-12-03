@@ -28,7 +28,7 @@ setup** — then you flip on Firebase, payments, or push when you're ready.
 | Onboarding module | Three-page first-run flow with persisted seen-state, wired into the startup redirect |
 | Verification | `tool/doctor.dart` static checks, debug-only Setup Status screen (runtime checks), git-tracked production-readiness checklist |
 | Docs | `guide/` walkthroughs + full architecture/setup reference in `docs/` |
-| Tests | 268 unit/widget/golden tests covering 100% of hand-written code (`dart run tool/coverage.dart`; generated files excluded, and the few lines that need a live Firebase project are marked `coverage:ignore` with a reason) |
+| Tests | 268 unit/widget/golden tests covering 100% of Claude-written code (`dart run tool/coverage.dart`; generated files excluded, and the few lines that need a live Firebase project are marked `coverage:ignore` with a reason) |
 
 Every module ships **disabled** behind a single config switch
 (`FirebaseConfig.enabled`, `RevenueCatConfig.enabled`) with stub

@@ -8,7 +8,7 @@
        custom domain, replace the URL in this head block (canonical,
        og:url, og:image, twitter:image, JSON-LD). -->
   <title>CRAFT — Clean Riverpod Architecture Flutter Template</title>
-  <meta name="description" content="Production-grade Flutter starter template: clean architecture, Riverpod codegen, Firebase auth, RevenueCat paywall, push notifications, 268 tests covering 100% of hand-written code, and a doctor CLI that verifies your setup. Free and open source (MIT): clone it, pick your modules in a local setup page, and generate only what you chose.">
+  <meta name="description" content="Production-grade Flutter starter template: clean architecture, Riverpod codegen, Firebase auth, RevenueCat paywall, push notifications, 268 tests covering 100% of Claude-written code, and a doctor CLI that verifies your setup. Free and open source (MIT): clone it, pick your modules in a local setup page, and generate only what you chose.">
   <link rel="canonical" href="https://roshanjoyp.github.io/craft_flutter_template/">
   <meta name="theme-color" content="#17181c">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2317181c'/%3E%3Crect x='12' y='12' width='40' height='40' fill='none' stroke='%23f2f2ef' stroke-width='3'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Futura,Helvetica,Arial,sans-serif' font-weight='700' font-size='28' fill='%23f2f2ef'%3EC%3C/text%3E%3C/svg%3E">
@@ -38,7 +38,7 @@
     "url": "https://roshanjoyp.github.io/craft_flutter_template/",
     "isAccessibleForFree": true,
     "license": "https://opensource.org/licenses/MIT",
-    "description": "A free, open-source, configurable production-grade Flutter starter template. Clean architecture per feature, Riverpod code generation, Firebase auth, RevenueCat subscriptions, FCM push, onboarding — composed per project, with 268 committed tests covering 100% of hand-written code and a setup-verifying doctor CLI.",
+    "description": "A free, open-source, configurable production-grade Flutter starter template. Clean architecture per feature, Riverpod code generation, Firebase auth, RevenueCat subscriptions, FCM push, onboarding — composed per project, with 268 committed tests covering 100% of Claude-written code and a setup-verifying doctor CLI.",
     "softwareHelp": {
       "@type": "CreativeWork",
       "name": "CRAFT guide and setup documentation"
@@ -146,10 +146,11 @@
     nav ul a {
       font-family: Futura, "Century Gothic", "Trebuchet MS", sans-serif;
       font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
-      text-decoration: none; color: var(--muted);
+      text-decoration: none; color: var(--muted); white-space: nowrap;
     }
     nav ul a:hover { color: var(--fg); }
-    @media (max-width: 760px) { nav ul { display: none; } }
+    @media (max-width: 1180px) { nav ul { gap: 28px; } }
+    @media (max-width: 1040px) { nav ul { display: none; } }
 
     /* ============ Hero ============ */
     header.hero {
@@ -398,6 +399,7 @@
       <li><a href="#process">Process</a></li>
       <li><a href="#inside">Inside</a></li>
       <li><a href="#coverage">Coverage</a></li>
+      <li><a href="#origin">Origin</a></li>
     </ul>
     <a class="btn ghost" href="https://github.com/roshanjoyp/craft_flutter_template" style="padding: 10px 20px 9px 24px;">GitHub</a>
   </div>
@@ -457,7 +459,7 @@
       tested" as a listing bullet; no <code class="mono">test/</code> directory
       in the zip. You inherit refactoring risk on day one.</p>
       <p class="us"><span class="cmp-mobile-lbl">Craft</span><b>268 unit, widget,
-      and golden tests covering 100% of hand-written code</b>, committed and
+      and golden tests covering 100% of Claude-written code</b>, committed and
       written as the pattern to copy for your own features. <a href="#coverage">What
       the number counts</a>.</p>
     </div>
@@ -688,7 +690,7 @@
       <div><h3>Riverpod + go_router</h3><p>Code-generated providers and typed routing. No flavor menu of state managers — one good way, documented.</p></div>
       <div><h3>Result-typed errors</h3><p>Every repository returns <code>Result&lt;T&gt;</code>. Failures are values, not surprises three layers up.</p></div>
       <div><h3>Service layer</h3><p>Logging, analytics, crash reporting, storage, permissions, connectivity, HTTP networking — behind interfaces with stub and real implementations, swappable per backend.</p></div>
-      <div><h3>Tests that exist</h3><p>268 unit, widget, provider, and golden tests covering every line of hand-written code, written as the pattern for your own features.</p></div>
+      <div><h3>Tests that exist</h3><p>268 unit, widget, provider, and golden tests covering every line of Claude-written code, written as the pattern for your own features.</p></div>
       <div><h3>Guide + doctor</h3><p>Walkthroughs for the codebase, setup guides only for the modules you chose, plus a setup doctor and a production-readiness checklist.</p></div>
     </div>
   </div>
@@ -699,7 +701,7 @@
     <div class="sec-head">
       <span class="num">.06</span>
       <h2 id="coverage-title">What 100% counts</h2>
-      <p class="lede">The tests run 1,690 of 1,690 lines of hand-written code.
+      <p class="lede">The tests run 1,690 of 1,690 lines of Claude-written code.
       A coverage number is only honest if you can see what it leaves out, so
       here is everything that is not in the count, and why.</p>
     </div>
@@ -714,10 +716,27 @@
   </div>
 </section>
 
-<section class="bottom-cta" id="start" aria-label="Get started">
+<section id="origin" aria-labelledby="origin-title">
   <div class="wrap">
     <div class="sec-head">
       <span class="num">.07</span>
+      <h2 id="origin-title">Where it came from</h2>
+      <p class="lede">CRAFT came out of three real apps. It was started while
+      building one, refined in a second, and tested in a third.</p>
+    </div>
+    <div class="inside">
+      <div><h3>Started in Just Tap</h3><p>A tap-and-compete game with live leaderboards. The architecture, services, and project rules that became CRAFT were first worked out while building it. <a href="https://just-tap-prod.web.app/about.html">About Just Tap</a></p></div>
+      <div><h3>Refined in Linked Lights</h3><p>A minimalist lights-out puzzle, the first app built from the template. Building it refined the template. <a href="https://linked-lights.web.app/about.html">About Linked Lights</a></p></div>
+      <div><h3>Tested in Morning Grids</h3><p>Daily logic-grid puzzles, built from the template to test it on another complete app. <a href="https://morninggrids.web.app/">About Morning Grids</a></p></div>
+    </div>
+    <p class="lede" style="margin-top: 48px; text-align: center;">Built by Roshan Joy, with the code written by Claude and reviewed by a human. <a href="https://roshanjoyp.github.io/">See the portfolio</a>.</p>
+  </div>
+</section>
+
+<section class="bottom-cta" id="start" aria-label="Get started">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="num">.08</span>
       <h2>Skip the first three weeks</h2>
       <p class="lede">Clone, pick your modules, run the doctor, ship features.</p>
       <p class="lede"><code class="mono" style="word-break: break-all;">git clone https://github.com/roshanjoyp/craft_flutter_template.git craft &amp;&amp; cd craft &amp;&amp; dart run tool/setup_ui.dart</code></p>

@@ -19,7 +19,7 @@ fixes the patch. `pubspec.yaml`'s `version:` tracks the template release.
 - Generator: `--out-dir` writes a project folder (alongside or instead of
   `--out` zip); progress streams live; generated projects get their own
   README instead of CRAFT's.
-- **100% line coverage of hand-written code** (up from 74%): 268 tests,
+- **100% line coverage of Claude-written code** (up from 74%): 268 tests,
   including the real Firebase, Firestore, FCM, and RevenueCat
   implementations against fakes. `dart run tool/coverage.dart` runs the
   suite, leaves generated files out, and lists uncovered lines; `--min`

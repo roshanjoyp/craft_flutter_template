@@ -61,7 +61,7 @@ jobs:
       - name: Custom lint (riverpod_lint)
         run: dart run custom_lint --fatal-infos
 
-      # Prints line coverage of hand-written code (generated files
+      # Prints line coverage of non-generated code (generated files
       # excluded) and lists any uncovered lines. Add `--min <percent>` to
       # turn it into a gate.
       - name: Run tests with coverage report

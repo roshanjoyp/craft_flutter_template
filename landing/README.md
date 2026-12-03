@@ -48,7 +48,7 @@ setup: repo **Settings → Pages → Source: GitHub Actions**.
 
 The copy states checkable facts: 4 optional modules
 (`generator/lib/src/module_registry.dart`), 268 tests covering 100% of
-hand-written code (`dart run tool/coverage.dart`, which excludes `*.g.dart` /
+Claude-written code (`dart run tool/coverage.dart`, which excludes `*.g.dart` /
 `*.freezed.dart` and honours the `coverage:ignore` markers; README feature
 matrix), 12 verified module combinations
 (`dart run craft_generator:verify_matrix --tier full`). The "What 100%

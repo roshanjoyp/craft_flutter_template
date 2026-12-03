@@ -1,6 +1,6 @@
 # Template coverage gate (manual-only, template repo only).
 #
-# Holds the CRAFT template itself to 100% line coverage of hand-written
+# Holds the CRAFT template itself to 100% line coverage of non-generated
 # code (generated *.g.dart / *.freezed.dart are excluded; lines that need
 # a live Firebase project or a web build are marked in the source with
 # `// coverage:ignore-start` and a reason). Run it from the Actions tab
@@ -21,7 +21,7 @@ env:
 
 jobs:
   coverage:
-    name: 100% coverage of hand-written code
+    name: 100% coverage of non-generated code
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

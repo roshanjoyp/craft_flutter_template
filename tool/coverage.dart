@@ -1,4 +1,4 @@
-/// Test coverage report for hand-written code.
+/// Test coverage report for non-generated code.
 ///
 /// Runs `flutter test --coverage`, drops generated files (`*.g.dart`,
 /// `*.freezed.dart`) from the report, prints the line coverage of the
