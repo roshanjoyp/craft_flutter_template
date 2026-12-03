@@ -27,8 +27,8 @@
   }
   :focus-visible { outline: 1px solid var(--fg); outline-offset: 3px; }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
-  .wrap { max-width: 1120px; margin: 0 auto; padding-inline: 32px; }
-  .micro, .field label, .group-label, .tabs button, .tag, .chip, .opt {
+  .wrap { max-width: 1240px; margin: 0 auto; padding-inline: 32px; }
+  .micro, .field label, .tabs button, .tag, .chip, .opt {
     font-family: var(--disp); text-transform: uppercase; color: var(--muted);
   }
   .micro { font-size: 0.75rem; letter-spacing: 0.2em; }
@@ -50,7 +50,7 @@
   }
   .banner.show { display: block; }
 
-  header { text-align: center; padding: 72px 0 64px; }
+  header { text-align: center; padding: 48px 0 44px; }
   header h1 {
     font-family: var(--disp); font-weight: 500; font-size: clamp(1.4rem, 3vw, 2rem);
     letter-spacing: 0.3em; padding-left: 0.3em; text-transform: uppercase; margin: 18px 0 0;
@@ -58,8 +58,8 @@
   header p { color: var(--muted); max-width: 54ch; margin: 20px auto 0; font-size: 1.0625rem; }
 
   .grid {
-    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
-    gap: clamp(40px, 6vw, 88px); align-items: start; padding-bottom: 120px;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+    gap: clamp(32px, 4vw, 64px); align-items: start; padding-bottom: 96px;
   }
   @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } }
 
@@ -82,38 +82,53 @@
     font: inherit; font-size: 0.875rem; text-decoration: underline; padding: 0 0 0 10px;
   }
 
-  .group-label { font-size: 0.75rem; letter-spacing: 0.2em; margin: 56px 0 0; padding-bottom: 14px; }
-  .chips { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+  .step { padding: 36px 0; border-top: 1px solid var(--line); }
+  .step:first-child { border-top: none; padding-top: 0; }
+  .step-head { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+  .step-head .num { font-family: var(--mono); font-size: 0.8125rem; color: var(--muted); letter-spacing: 0.1em; }
+  .step-head h2 {
+    font-family: var(--disp); font-weight: 500; font-size: 1.125rem; margin: 0;
+    letter-spacing: 0.2em; text-transform: uppercase;
+  }
+  .step-head p { flex-basis: 100%; margin: 4px 0 0; color: var(--muted); font-size: 0.9375rem; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .step-head .chips { margin-left: auto; }
   .chip {
     background: none; border: 1px solid var(--line); cursor: pointer;
-    font-size: 0.75rem; letter-spacing: 0.24em; padding: 8px 14px 7px 16px;
+    font-size: 0.75rem; letter-spacing: 0.18em; padding: 7px 12px 6px 14px;
   }
   .chip:hover { color: var(--fg); border-color: var(--fg); }
+
+  #moduleList { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
   .mod {
-    display: grid; grid-template-columns: 18px 1fr; gap: 20px; padding: 24px 0;
-    border-top: 1px solid var(--line); cursor: pointer; transition: opacity 0.18s ease;
+    display: grid; grid-template-columns: 18px 1fr; gap: 14px; padding: 20px;
+    border: 1px solid var(--line); cursor: pointer; transition: opacity .18s ease, border-color .18s ease;
   }
-  .mod:last-of-type { border-bottom: 1px solid var(--line); }
-  .mod:has(input:not(:checked)) { opacity: 0.4; }
-  .mod:hover { opacity: 1; }
+  .mod:has(input:checked) { border-color: #4a4c55; background: var(--panel); }
+  .mod:has(input:not(:checked)) { opacity: 0.55; }
+  .mod:hover { opacity: 1; border-color: var(--muted); }
   input[type="checkbox"], input[type="radio"] {
     appearance: none; -webkit-appearance: none; width: 15px; height: 15px;
     margin: 4px 0 0; border: 1px solid var(--fg); background: transparent; cursor: pointer; flex: none;
   }
   input:checked { background: var(--fg); box-shadow: inset 0 0 0 3px var(--bg); }
-  .mod .name { font-family: var(--disp); font-weight: 500; font-size: 0.9375rem; letter-spacing: 0.18em; text-transform: uppercase; }
-  .mod .desc { color: var(--muted); font-size: 1rem; margin-top: 6px; display: block; }
+  .mod .grp { display: block; font-family: var(--disp); font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .mod .name { font-family: var(--disp); font-weight: 500; font-size: 0.9375rem; letter-spacing: 0.16em; text-transform: uppercase; }
+  .mod .desc { color: var(--muted); font-size: 0.9375rem; line-height: 1.6; margin-top: 8px; display: block; }
   .mod .note { font-size: 0.875rem; color: var(--fg); margin-top: 8px; display: block; }
   .mod .deps { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); margin-top: 12px; display: block; }
-  .mod .deps span { border: 1px solid var(--line); padding: 3px 9px; margin: 0 8px 6px 0; display: inline-block; }
+  .mod .deps span { border: 1px solid var(--line); padding: 2px 8px; margin: 0 6px 6px 0; display: inline-block; }
 
-  .opts { border-top: 1px solid var(--line); }
+  .opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 640px) { .opts { grid-template-columns: 1fr; } }
   .opt-row {
-    display: grid; grid-template-columns: 18px 1fr; gap: 20px; padding: 18px 0;
-    border-bottom: 1px solid var(--line); cursor: pointer;
+    display: grid; grid-template-columns: 18px 1fr; gap: 12px; padding: 16px;
+    border: 1px solid var(--line); cursor: pointer;
   }
-  .opt { font-size: 0.8125rem; letter-spacing: 0.22em; color: var(--fg); }
-  .opt-row small { display: block; color: var(--muted); font-size: 0.9375rem; margin-top: 2px; }
+  .opt-row:has(input:checked) { border-color: #4a4c55; background: var(--panel); }
+  .opt-row.wide { grid-column: 1 / -1; }
+  .opt { font-size: 0.8125rem; letter-spacing: 0.18em; color: var(--fg); }
+  .opt-row small { display: block; color: var(--muted); font-size: 0.875rem; line-height: 1.5; margin-top: 4px; }
 
   .preview { position: sticky; top: 28px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 40px 80px rgba(0,0,0,.5); }
   @media (max-width: 960px) { .preview { position: static; } }
@@ -145,6 +160,14 @@
   .foot .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
   .foot .msg { font-size: 0.9375rem; color: var(--muted); margin-top: 12px; }
   .foot .msg.err { color: var(--bad); }
+  .progress { margin-bottom: 22px; }
+  .progress-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 10px; }
+  .progress-row #progressLabel { font-size: 0.9375rem; }
+  .progress-row #progressPct { font-family: var(--mono); font-size: 1.375rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .track { height: 6px; background: var(--line); overflow: hidden; }
+  .fill { height: 100%; width: 0; background: var(--fg); transition: width .25s linear; }
+  .progress.failed .fill { background: var(--bad); }
+  .progress.failed #progressPct, .progress.failed #progressLabel { color: var(--bad); }
   .btn {
     background: var(--fg); color: var(--bg); font-family: var(--disp); font-size: 0.8125rem;
     font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; padding: 14px 28px 13px 30px;
@@ -176,65 +199,78 @@
 
   <div class="grid">
     <form id="form" novalidate autocomplete="off">
-      <div class="fields">
-        <div class="field" id="f-appName">
-          <label for="appName">App name</label>
-          <input id="appName" value="My App" spellcheck="false">
-          <div class="hint"></div>
-        </div>
-        <div class="field" id="f-org">
-          <label for="org">Organization</label>
-          <input id="org" value="com.example" placeholder="com.yourcompany" spellcheck="false" title="Reverse domain, e.g. com.yourcompany">
-          <div class="hint"></div>
-        </div>
-        <div class="field wide" id="f-description">
-          <label for="description">Description — one line</label>
-          <input id="description" value="A production-grade Flutter app built on CRAFT." spellcheck="false">
-          <div class="hint"></div>
-        </div>
-        <div class="field wide" id="f-packageId">
-          <div class="pkg" id="pkgView">package id: <b id="pkgOut"></b><button type="button" class="linkish" id="pkgEdit">edit</button></div>
-          <div id="pkgEditor" hidden>
-            <label for="packageId">Package / bundle id</label>
-            <input id="packageId" spellcheck="false">
+      <section class="step" aria-labelledby="s1">
+        <div class="step-head"><span class="num">.01</span><h2 id="s1">Name your app</h2></div>
+        <div class="fields">
+          <div class="field" id="f-appName">
+            <label for="appName">App name</label>
+            <input id="appName" value="My App" spellcheck="false">
+            <div class="hint"></div>
           </div>
-          <div class="hint"></div>
+          <div class="field" id="f-org">
+            <label for="org">Organization</label>
+            <input id="org" value="com.example" placeholder="com.yourcompany" spellcheck="false" title="Reverse domain, e.g. com.yourcompany">
+            <div class="hint"></div>
+          </div>
+          <div class="field wide" id="f-description">
+            <label for="description">Description — one line</label>
+            <input id="description" value="A production-grade Flutter app built on CRAFT." spellcheck="false">
+            <div class="hint"></div>
+          </div>
+          <div class="field wide" id="f-packageId">
+            <div class="pkg" id="pkgView">package id: <b id="pkgOut"></b><button type="button" class="linkish" id="pkgEdit">edit</button></div>
+            <div id="pkgEditor" hidden>
+              <label for="packageId">Package / bundle id</label>
+              <input id="packageId" spellcheck="false">
+            </div>
+            <div class="hint"></div>
+          </div>
         </div>
-      </div>
+      </section>
 
-      <p class="group-label">Modules</p>
-      <div class="chips" id="presets">
-        <button type="button" class="chip" data-preset="none">Minimal</button>
-        <button type="button" class="chip" data-preset="firebase">Firebase</button>
-        <button type="button" class="chip" data-preset="all">Everything</button>
-      </div>
-      <div id="moduleList"><p class="dim">Loading modules…</p></div>
-
-      <p class="group-label">Where to create it</p>
-      <div class="fields">
-        <div class="field wide" id="f-outParent">
-          <label for="outParent">Inside this folder</label>
-          <input id="outParent" spellcheck="false">
-          <div class="hint"></div>
+      <section class="step" aria-labelledby="s2">
+        <div class="step-head">
+          <span class="num">.02</span><h2 id="s2">Pick modules</h2>
+          <div class="chips" id="presets">
+            <button type="button" class="chip" data-preset="none">Minimal</button>
+            <button type="button" class="chip" data-preset="firebase">Firebase</button>
+            <button type="button" class="chip" data-preset="all">Everything</button>
+          </div>
+          <p>Every module starts disabled with stubs, so the app runs before you set up any accounts.</p>
         </div>
-        <div class="field wide" id="f-folderName">
-          <label for="folderName">Project folder name</label>
-          <input id="folderName" spellcheck="false">
-          <div class="hint"></div>
-        </div>
-      </div>
+        <div id="moduleList"><p class="dim">Loading modules…</p></div>
+      </section>
 
-      <p class="group-label">Checks before handing it over</p>
-      <div class="opts" id="gates">
-        <label class="opt-row"><input type="radio" name="gate" value="analyze" checked>
-          <span><span class="opt">Quick</span><small>flutter pub get + flutter analyze — about a minute. Recommended.</small></span></label>
-        <label class="opt-row"><input type="radio" name="gate" value="test">
-          <span><span class="opt">Full</span><small>Also runs the whole test suite — a few minutes.</small></span></label>
-        <label class="opt-row"><input type="radio" name="gate" value="none">
-          <span><span class="opt">None</span><small>Fastest. Skips verification; use when Flutter isn't installed yet.</small></span></label>
-        <label class="opt-row"><input type="checkbox" id="zip">
-          <span><span class="opt">Also make a zip</span><small>Handy for sharing or archiving. The folder is created either way.</small></span></label>
-      </div>
+      <section class="step" aria-labelledby="s3">
+        <div class="step-head"><span class="num">.03</span><h2 id="s3">Where to create it</h2></div>
+        <div class="fields">
+          <div class="field" id="f-outParent">
+            <label for="outParent">Inside this folder</label>
+            <input id="outParent" spellcheck="false">
+            <div class="hint"></div>
+          </div>
+          <div class="field" id="f-folderName">
+            <label for="folderName">Project folder name</label>
+            <input id="folderName" spellcheck="false">
+            <div class="hint"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="step" aria-labelledby="s4">
+        <div class="step-head"><span class="num">.04</span><h2 id="s4">Checks</h2>
+          <p>What to verify before handing the project over.</p></div>
+        <div class="opts" id="gates">
+          <label class="opt-row"><input type="radio" name="gate" value="analyze" checked>
+            <span><span class="opt">Quick</span><small>pub get + analyze, about a minute. Recommended.</small></span></label>
+          <label class="opt-row"><input type="radio" name="gate" value="test">
+            <span><span class="opt">Full</span><small>Also runs the whole test suite. A few minutes.</small></span></label>
+          <label class="opt-row"><input type="radio" name="gate" value="none">
+            <span><span class="opt">None</span><small>Fastest. Use when Flutter isn't installed yet.</small></span></label>
+          <label class="opt-row wide"><input type="checkbox" id="zip">
+            <span><span class="opt">Also make a zip</span><small>Handy for sharing or archiving. The folder is created either way.</small></span></label>
+        </div>
+      </section>
     </form>
 
     <aside class="preview" aria-label="Preview of the generated project">
@@ -253,6 +289,10 @@
       <div class="pane" data-pane="steps" hidden><ol class="steps" id="stepsOut"></ol></div>
       <div class="pane" data-pane="log" hidden><pre id="logOut"></pre></div>
       <div class="foot">
+        <div class="progress" id="progress" hidden>
+          <div class="progress-row"><span id="progressLabel">Starting…</span><span id="progressPct">0%</span></div>
+          <div class="track" id="progressBar" role="progressbar" aria-label="Generation progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="fill" id="progressFill"></div></div>
+        </div>
         <div class="row" id="idleActions"><button class="btn" id="generate" type="button">Generate</button></div>
         <div class="row" id="doneActions" hidden>
           <button class="btn ghost" type="button" id="openFolder">Open folder</button>
@@ -342,21 +382,15 @@ function toggle(id, on) {
 const byId = (id) => modules().find((m) => m.id === id);
 
 function renderModules(notes = {}) {
-  const groups = [...new Set(modules().map((m) => m.group))];
-  let html = "";
-  for (const g of groups) {
-    html += '<p class="group-label">' + esc(g) + "</p>";
-    for (const m of modules().filter((x) => x.group === g)) {
-      const needs = m.requires.map((r) => byId(r).name).join(", ");
-      html += '<label class="mod"><input type="checkbox" data-id="' + esc(m.id) + '"' + (state.selected[m.id] ? " checked" : "") + ">" +
-        '<span><span class="name">' + esc(m.name) + '</span><span class="desc">' + esc(m.description) +
-        (needs ? " Needs " + esc(needs) + "." : "") + "</span>" +
-        (notes[m.id] ? '<span class="note">' + esc(notes[m.id]) + "</span>" : "") +
-        (m.pubspecDeps.length ? '<span class="deps">' + m.pubspecDeps.map((d) => "<span>" + esc(d) + "</span>").join("") + "</span>" : "") +
-        "</span></label>";
-    }
-  }
-  $("moduleList").innerHTML = html;
+  $("moduleList").innerHTML = modules().map((m) => {
+    const needs = m.requires.map((r) => byId(r).name).join(", ");
+    return '<label class="mod"><input type="checkbox" data-id="' + esc(m.id) + '"' + (state.selected[m.id] ? " checked" : "") + ">" +
+      '<span><span class="grp">' + esc(m.group) + '</span><span class="name">' + esc(m.name) + "</span>" +
+      '<span class="desc">' + esc(m.description) + (needs ? " Needs " + esc(needs) + "." : "") + "</span>" +
+      (notes[m.id] ? '<span class="note">' + esc(notes[m.id]) + "</span>" : "") +
+      (m.pubspecDeps.length ? '<span class="deps">' + m.pubspecDeps.map((d) => "<span>" + esc(d) + "</span>").join("") + "</span>" : "") +
+      "</span></label>";
+  }).join("");
   $("moduleList").querySelectorAll("input").forEach((cb) => cb.addEventListener("change", () => toggle(cb.dataset.id, cb.checked)));
 }
 
@@ -396,7 +430,68 @@ function setMsg(text, isError = false) {
   $("msg").classList.toggle("err", isError);
 }
 
+// ---- Progress ----
+// One step per "✓" line the pipeline emits, in pipeline order. Weights are
+// rough durations so the bar moves at an honest pace: pub get / analyze /
+// test dominate. Within a step the bar creeps toward (never past) the
+// step's end, so long steps never look frozen.
+const progress = { plan: [], done: 0, shown: 0, timer: null };
+
+function buildPlan(body) {
+  const plan = [{ label: "Copying the template", w: 6 }, { label: "Writing your README", w: 1 }];
+  for (const m of modules()) if (!body.modules[m.id]) plan.push({ label: "Removing " + m.name, w: 1 });
+  plan.push({ label: "Stripping unused wiring", w: 2 }, { label: "Pruning dependencies", w: 1 },
+    { label: "Renaming to " + body.packageId, w: 8 });
+  if (body.gate !== "none") plan.push({ label: "Running flutter pub get", w: 30 }, { label: "Running flutter analyze", w: 30 });
+  if (body.gate === "test") plan.push({ label: "Running the test suite", w: 90 });
+  if (body.zip) plan.push({ label: "Writing the zip", w: 3 });
+  plan.push({ label: "Creating your project folder", w: 4 });
+  return plan;
+}
+
+function drawProgress(pct, label) {
+  progress.shown = pct;
+  const whole = Math.floor(pct);
+  $("progressFill").style.width = pct + "%";
+  $("progressPct").textContent = whole + "%";
+  $("progressBar").setAttribute("aria-valuenow", String(whole));
+  if (label) $("progressLabel").textContent = label;
+}
+
+function startProgress(body) {
+  progress.plan = buildPlan(body);
+  progress.done = 0;
+  $("progress").hidden = false;
+  $("progress").classList.remove("failed");
+  drawProgress(0, progress.plan[0].label + "…");
+  clearInterval(progress.timer);
+  progress.timer = setInterval(() => {
+    const total = progress.plan.reduce((a, s) => a + s.w, 0);
+    const doneW = progress.plan.slice(0, progress.done).reduce((a, s) => a + s.w, 0);
+    const step = progress.plan[progress.done];
+    const ceiling = step ? (doneW + step.w * 0.92) / total * 100 : 99;
+    if (progress.shown < ceiling) drawProgress(progress.shown + (ceiling - progress.shown) * 0.04);
+  }, 200);
+}
+
+function advanceProgress() {
+  progress.done = Math.min(progress.done + 1, progress.plan.length);
+  const total = progress.plan.reduce((a, s) => a + s.w, 0);
+  const doneW = progress.plan.slice(0, progress.done).reduce((a, s) => a + s.w, 0);
+  const next = progress.plan[progress.done];
+  drawProgress(Math.max(progress.shown, Math.min(99, doneW / total * 100)), next ? next.label + "…" : "Finishing…");
+}
+
+function endProgress(ok) {
+  clearInterval(progress.timer);
+  if (ok) return drawProgress(100, "Done");
+  $("progress").classList.add("failed");
+  const step = progress.plan[progress.done];
+  drawProgress(progress.shown, "Failed" + (step ? " while " + step.label.charAt(0).toLowerCase() + step.label.slice(1) : ""));
+}
+
 function logLine(line) {
+  if (line.startsWith("✓")) advanceProgress();
   const cls = line.startsWith("✗") ? "err" : "add";
   $("logOut").innerHTML += '<span class="' + cls + '">' + esc(line) + "</span>\n";
   $("logOut").parentElement.scrollTop = 1e9;
@@ -424,19 +519,27 @@ async function generate() {
   }
   state.job = started.jobId;
   $("form").inert = true;
+  $("idleActions").hidden = true;
+  startProgress(body);
   $("logTab").hidden = false;
   $("logOut").textContent = "";
   showPane("log");
   showProblems(problems());
-  setMsg(body.gate === "none" ? "Generating…" : "Generating and checking — this takes a minute or two…");
+  setMsg(body.gate === "none" ? "" : "The checks take a minute or two.");
   const events = new EventSource("/api/jobs/" + state.job + "/events?t=" + encodeURIComponent(TOKEN));
   events.addEventListener("line", (e) => logLine(JSON.parse(e.data)));
   events.addEventListener("end", (e) => { events.close(); finish(JSON.parse(e.data)); });
-  events.onerror = () => { events.close(); if (state.job) setMsg("Lost contact with the setup server — is it still running?", true); };
+  events.onerror = () => {
+    events.close();
+    if (!state.job) return;
+    endProgress(false);
+    setMsg("Lost contact with the setup server — is it still running?", true);
+  };
 }
 
 function finish(result) {
   state.result = result;
+  endProgress(result.state === "done");
   if (result.state === "done") {
     setMsg("Done. Your app is at " + result.outDir);
     $("idleActions").hidden = true;
@@ -448,6 +551,7 @@ function finish(result) {
       " Adjust and try again.", true);
     state.job = null;
     $("form").inert = false;
+    $("idleActions").hidden = false;
     showProblems(problems());
   }
 }
@@ -475,7 +579,7 @@ $("copyPrompt").addEventListener("click", () => copy(aiPrompt(), "AI prompt"));
 $("again").addEventListener("click", () => {
   state.job = null; state.result = null; state.folderTouched = false;
   $("form").inert = false; $("idleActions").hidden = false; $("doneActions").hidden = true;
-  $("logTab").hidden = true; showPane("files"); setMsg(""); render();
+  $("logTab").hidden = true; $("progress").hidden = true; showPane("files"); setMsg(""); render();
 });
 $("pkgEdit").addEventListener("click", () => {
   state.pkgTouched = true; $("packageId").value = $("pkgOut").textContent;
