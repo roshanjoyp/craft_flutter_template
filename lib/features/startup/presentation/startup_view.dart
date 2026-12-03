@@ -85,7 +85,10 @@ class _StartupViewState extends ConsumerState<StartupView> {
           ),
         ),
         const SizedBox(height: AppConstants.spaceXl),
-        AppText.headingMedium(AppConstants.appName, textAlign: TextAlign.center),
+        AppText.headingMedium(
+          AppConstants.appName,
+          textAlign: TextAlign.center,
+        ),
         const SizedBox(height: AppConstants.spaceXs),
         AppText.bodySmall(
           'Clean Riverpod Architecture Flutter Template',

@@ -4,6 +4,8 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'helpers/tolerant_golden_comparator.dart';
+
 /// Global test bootstrap — Flutter discovers this file by name and runs
 /// [testExecutable] around every test in the package.
 ///
@@ -14,11 +16,18 @@ import 'package:flutter_test/flutter_test.dart';
 /// Trade-off (chosen deliberately): real-font goldens are only
 /// guaranteed pixel-stable on the platform that generated them, because
 /// text rasterization can differ subtly between OSes. Goldens in this
-/// repo are generated on macOS — after intentional visual changes,
-/// regenerate with `flutter test --update-goldens test/goldens`.
+/// repo are generated on macOS and run only there (`@TestOn('mac-os')`);
+/// a small tolerance absorbs anti-aliasing drift between Flutter
+/// releases. After intentional visual changes, regenerate with
+/// `flutter test --update-goldens test/goldens`.
 Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   TestWidgetsFlutterBinding.ensureInitialized();
   await _loadSdkFonts();
+  if (goldenFileComparator case final LocalFileComparator local) {
+    goldenFileComparator = TolerantGoldenComparator(
+      local.basedir.resolve('golden_test.dart'),
+    );
+  }
   await testMain();
 }
 
@@ -55,9 +64,7 @@ Future<void> _loadSdkFonts() async {
       'Run tests via `flutter test`.',
     );
   }
-  final Directory cache = Directory(
-    '$root/bin/cache/artifacts/material_fonts',
-  );
+  final Directory cache = Directory('$root/bin/cache/artifacts/material_fonts');
   if (!cache.existsSync()) {
     throw StateError(
       '${cache.path} is missing; run `flutter precache` to download the '
@@ -67,9 +74,7 @@ Future<void> _loadSdkFonts() async {
   for (final MapEntry<String, List<String>> family in _sdkFonts.entries) {
     final FontLoader loader = FontLoader(family.key);
     for (final String file in family.value) {
-      final Uint8List bytes = File(
-        '${cache.path}/$file',
-      ).readAsBytesSync();
+      final Uint8List bytes = File('${cache.path}/$file').readAsBytesSync();
       loader.addFont(Future.value(ByteData.sublistView(bytes)));
     }
     await loader.load();

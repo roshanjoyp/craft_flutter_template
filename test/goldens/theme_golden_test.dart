@@ -1,3 +1,7 @@
+// Real-font goldens are only pixel-stable on the OS that made them.
+@TestOn('mac-os')
+library;
+
 import 'package:craft_flutter_template/app/theme/app_theme.dart';
 import 'package:craft_flutter_template/core/core.dart';
 // MODULE(firebase): begin
@@ -22,12 +26,8 @@ import 'package:flutter_test/flutter_test.dart';
 
 /// Golden tests for the theme (light + dark) and the core widget set.
 ///
-/// Regenerate after intentional visual changes with:
-/// ```
-/// flutter test --update-goldens test/goldens
-/// ```
-/// Rendering uses the real Roboto/MaterialIcons fonts loaded by
-/// `test/flutter_test_config.dart`; regenerate goldens on macOS.
+/// macOS-only (see `@TestOn` above and `test/flutter_test_config.dart`).
+/// Regenerate: `flutter test --update-goldens test/goldens`.
 void main() {
   Future<void> pumpGallery(WidgetTester tester, ThemeData theme) async {
     tester.view.physicalSize = const Size(800, 1300);
