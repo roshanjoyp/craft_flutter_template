@@ -185,8 +185,8 @@ the modules must exist first.
 - [ ] Generated-project `CLAUDE.md`: strip template-maintainer sections (§10a generator markers, §13 landing/setup exceptions) so AI agents in generated apps get rules that apply to them
 - [ ] CONTRIBUTING.md + issue/PR templates
 - [ ] Move private material out of the repo before it goes public (job posting, plugin_pos handoff); scan history for secrets
-- [ ] Owner: flip the repo to public and enable GitHub's "Template repository" setting
-- [ ] Optional: rename the repository (`antigrav_flutter_template` → e.g. `craft`) — update README, landing page, and generated README links together
+- [x] Repo public (was already) and GitHub "Template repository" setting enabled (2026-12-03)
+- [x] Rename the repository: `antigrav_flutter_template` → `craft_flutter_template`, matching the Dart package name; README, landing page, and generated-README links updated (2026-12-03)
 - [ ] Launch posts: r/FlutterDev, Flutter Community Discord, X
 
 ---

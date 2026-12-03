@@ -34,7 +34,7 @@ implementations bound by default — the app runs offline out of the box.
 ## Quick start
 
 ```bash
-git clone https://github.com/roshanjoyp/antigrav_flutter_template.git craft
+git clone https://github.com/roshanjoyp/craft_flutter_template.git craft
 cd craft
 dart run tool/setup_ui.dart
 ```

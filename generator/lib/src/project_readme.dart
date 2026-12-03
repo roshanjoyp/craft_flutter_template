@@ -25,7 +25,7 @@ String buildProjectReadme(GeneratorConfig config) {
     ..writeln()
     ..writeln(
       'Generated from the [CRAFT Flutter template]'
-      '(https://github.com/roshanjoyp/antigrav_flutter_template).',
+      '(https://github.com/roshanjoyp/craft_flutter_template).',
     )
     ..writeln()
     ..writeln('## Run it')
