@@ -40,6 +40,9 @@ class CustomUpdateService implements UpdateService {
 
       // Returning null means no update available — this is not an error.
       return null;
+      // coverage:ignore-start
+      // Unreachable until a real check replaces the stub above; it is the
+      // error contract that real check must keep.
     } catch (e, st) {
       _logger.error('Failed to check for app update', e, st);
       throw AppException(
@@ -49,6 +52,7 @@ class CustomUpdateService implements UpdateService {
         stackTrace: st,
       );
     }
+    // coverage:ignore-end
   }
 }
 

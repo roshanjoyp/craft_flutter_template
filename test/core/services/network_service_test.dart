@@ -1,7 +1,3 @@
-import 'dart:convert';
-import 'dart:typed_data';
-
-import 'package:craft_flutter_template/core/services/log_service/log_service.dart';
 import 'package:craft_flutter_template/core/services/network_service/dio_network_error_mapper.dart';
 import 'package:craft_flutter_template/core/services/network_service/dio_network_service_impl.dart';
 import 'package:craft_flutter_template/core/services/network_service/network_service.dart';
@@ -10,66 +6,8 @@ import 'package:craft_flutter_template/core/utils/result.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// A [LogService] that records every call for assertions.
-class RecordingLogService implements LogService {
-  /// Messages received, prefixed with their level.
-  final List<String> lines = <String>[];
-
-  void _add(String level, String message) => lines.add('$level: $message');
-
-  @override
-  void debug(String message, [dynamic error, StackTrace? stackTrace]) =>
-      _add('debug', message);
-
-  @override
-  void info(String message, [dynamic error, StackTrace? stackTrace]) =>
-      _add('info', message);
-
-  @override
-  void warning(String message, [dynamic error, StackTrace? stackTrace]) =>
-      _add('warning', message);
-
-  @override
-  void error(String message, [dynamic error, StackTrace? stackTrace]) =>
-      _add('error', message);
-
-  @override
-  void wtf(String message, [dynamic error, StackTrace? stackTrace]) =>
-      _add('wtf', message);
-}
-
-/// An [HttpClientAdapter] that answers every request via [handler] and
-/// records the last [RequestOptions] seen for assertions.
-class FakeHttpAdapter implements HttpClientAdapter {
-  FakeHttpAdapter(this.handler);
-
-  /// Produces the canned response (or throws) for each request.
-  final Future<ResponseBody> Function(RequestOptions options) handler;
-
-  /// The options of the most recent request.
-  RequestOptions? lastOptions;
-
-  @override
-  Future<ResponseBody> fetch(
-    RequestOptions options,
-    Stream<Uint8List>? requestStream,
-    Future<void>? cancelFuture,
-  ) {
-    lastOptions = options;
-    return handler(options);
-  }
-
-  @override
-  void close({bool force = false}) {}
-}
-
-ResponseBody _jsonBody(Object payload, int status) => ResponseBody.fromString(
-  jsonEncode(payload),
-  status,
-  headers: <String, List<String>>{
-    Headers.contentTypeHeader: <String>[Headers.jsonContentType],
-  },
-);
+import '../../helpers/fake_http_adapter.dart';
+import '../../helpers/recording_log_service.dart';
 
 void main() {
   late RecordingLogService logger;
@@ -99,7 +37,7 @@ void main() {
 
     test('decodes a JSON success response', () async {
       final FakeHttpAdapter adapter = FakeHttpAdapter(
-        (RequestOptions o) async => _jsonBody(<String, String>{'id': '7'}, 200),
+        (RequestOptions o) async => jsonBody(<String, String>{'id': '7'}, 200),
       );
       final DioNetworkService service = DioNetworkService(
         dioWith(adapter),
@@ -120,7 +58,7 @@ void main() {
 
     test('attaches the bearer token from the token provider', () async {
       final FakeHttpAdapter adapter = FakeHttpAdapter(
-        (RequestOptions o) async => _jsonBody(<String, String>{}, 200),
+        (RequestOptions o) async => jsonBody(<String, String>{}, 200),
       );
       final DioNetworkService service = DioNetworkService(
         dioWith(adapter),
@@ -139,7 +77,7 @@ void main() {
         'and logs it', () async {
       final FakeHttpAdapter adapter = FakeHttpAdapter(
         (RequestOptions o) async =>
-            _jsonBody(<String, String>{'error': 'gone'}, 404),
+            jsonBody(<String, String>{'error': 'gone'}, 404),
       );
       final DioNetworkService service = DioNetworkService(
         dioWith(adapter),

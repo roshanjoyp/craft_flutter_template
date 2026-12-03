@@ -78,10 +78,13 @@ class SetupStatusController extends _$SetupStatusController {
             status: RuntimeCheckStatus.failed,
             detail: 'No Firebase app initialized at startup.',
           )
+        // coverage:ignore-start
+        // Needs a Firebase app initialized from a real project.
         : check.copyWith(
             status: RuntimeCheckStatus.passed,
             detail: 'App "${Firebase.apps.first.name}" initialized.',
           );
+    // coverage:ignore-end
   }
 
   Future<RuntimeCheckEntity> _checkAnonymousAuth(

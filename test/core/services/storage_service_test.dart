@@ -1,4 +1,5 @@
 import 'package:craft_flutter_template/core/services/storage_service/storage_service_impl.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -67,5 +68,14 @@ void main() {
         },
       );
     });
+  });
+
+  test('the provider binds secure storage by default', () {
+    final ProviderContainer container = ProviderContainer();
+    addTearDown(container.dispose);
+    expect(
+      container.read(storageServiceProvider),
+      isA<SecureStorageServiceImpl>(),
+    );
   });
 }

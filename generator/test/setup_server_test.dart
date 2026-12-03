@@ -142,6 +142,17 @@ void main() {
         File(p.join(project.path, 'tool', 'setup_ui.dart')).existsSync(),
         isFalse,
       );
+      expect(
+        File(
+          p.join(project.path, '.github', 'workflows', 'template_coverage.yml'),
+        ).existsSync(),
+        isFalse,
+        reason: 'the 100% gate is for the template only',
+      );
+      expect(
+        File(p.join(project.path, 'tool', 'coverage.dart')).existsSync(),
+        isTrue,
+      );
       expect((await call('GET', '/api/jobs/$id/zip')).$1, 200);
     },
     timeout: const Timeout(Duration(minutes: 3)),

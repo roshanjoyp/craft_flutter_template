@@ -1,5 +1,6 @@
 import 'package:craft_flutter_template/features/auth/data/auth_repository_impl.dart';
 import 'package:craft_flutter_template/features/auth/domain/user_entity.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -52,5 +53,37 @@ void main() {
       final result = await repository.sendPasswordResetEmail('a@b.c');
       expect(result.isSuccess, isTrue);
     });
+
+    test('every other sign-in method yields its stub user', () async {
+      final StubAuthRepository repository = StubAuthRepository();
+      final List<String?> ids = <String?>[
+        (await repository.createUserWithEmailAndPassword(
+          email: 'new@b.c',
+          password: 'secret',
+        )).getOrNull()?.id,
+        (await repository.signInWithGoogle()).getOrNull()?.id,
+        (await repository.signInWithApple()).getOrNull()?.id,
+      ];
+      expect(ids, <String>[
+        'stub-new-user',
+        'stub-google-user',
+        'stub-apple-user',
+      ]);
+    });
+  });
+
+  test('the provider binds the stub by default', () {
+    final ProviderContainer container = ProviderContainer();
+    addTearDown(container.dispose);
+    expect(container.read(authRepositoryProvider), isA<StubAuthRepository>());
+  });
+
+  test('UserEntity round-trips through JSON', () {
+    const UserEntity user = UserEntity(
+      id: 'u1',
+      email: 'a@b.c',
+      isAnonymous: true,
+    );
+    expect(UserEntity.fromJson(user.toJson()), user);
   });
 }

@@ -19,12 +19,27 @@ fixes the patch. `pubspec.yaml`'s `version:` tracks the template release.
 - Generator: `--out-dir` writes a project folder (alongside or instead of
   `--out` zip); progress streams live; generated projects get their own
   README instead of CRAFT's.
+- **100% line coverage of hand-written code** (up from 74%): 268 tests,
+  including the real Firebase, Firestore, FCM, and RevenueCat
+  implementations against fakes. `dart run tool/coverage.dart` runs the
+  suite, leaves generated files out, and lists uncovered lines; `--min`
+  makes it a gate. Lines that need a live Firebase project or a web build
+  are marked `coverage:ignore` with a reason. `ci.yml` prints the report;
+  the template-only `template_coverage.yml` enforces 100% and is left out
+  of generated apps.
 
 ### Changed
 
 - **CRAFT is now free and open source (MIT).** The commercial license,
   and the generator step that swapped it into generated projects, are
   removed. Generated projects keep the MIT `LICENSE`.
+
+### Fixed
+
+- Apps generated with every module failed `flutter test` on macOS: the
+  startup-hub golden showed the template's name, but generated apps are
+  renamed. The golden now pins the name (`StartupView(appName: 'Craft')`),
+  and the header moved into `StartupHeaderWidget`.
 
 ### Removed
 

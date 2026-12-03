@@ -13,8 +13,11 @@ void main() {
     });
 
     testWidgets('applies horizontal padding', (tester) async {
+      // Built at runtime (not const) so the constructor itself executes.
+      const double inset = AppConstants.spaceLg;
       await tester.pumpApp(
-        const AppDivider(horizontalPadding: AppConstants.spaceLg),
+        // ignore: prefer_const_constructors
+        AppDivider(horizontalPadding: inset),
       );
 
       final Padding padding = tester.widget<Padding>(

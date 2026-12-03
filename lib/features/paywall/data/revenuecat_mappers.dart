@@ -10,7 +10,7 @@ import 'package:purchases_flutter/purchases_flutter.dart';
 /// stop here — nothing above the data layer sees them.
 class RevenueCatMappers {
   /// Not instantiable — all members are static.
-  const RevenueCatMappers._();
+  const RevenueCatMappers._(); // coverage:ignore-line
 
   /// Maps a RevenueCat [CustomerInfo] to the domain status entity.
   static SubscriptionStatusEntity mapCustomerInfo(CustomerInfo info) {

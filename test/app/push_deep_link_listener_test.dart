@@ -2,6 +2,7 @@ import 'package:craft_flutter_template/app/config/push_deep_link_listener.dart';
 import 'package:craft_flutter_template/app/router/app_router.dart';
 import 'package:craft_flutter_template/core/config/app_env.dart';
 import 'package:craft_flutter_template/core/config/app_flavor.dart';
+import 'package:craft_flutter_template/core/services/log_service/log_service_impl.dart';
 import 'package:craft_flutter_template/core/services/push_service/push_service.dart';
 import 'package:craft_flutter_template/core/services/push_service/push_service_impl.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -11,6 +12,15 @@ import 'package:mocktail/mocktail.dart';
 
 /// Mocktail mock of the app router.
 class MockGoRouter extends Mock implements GoRouter {}
+
+/// A stub push service whose app was launched from a notification tap.
+class _LaunchedFromTapPushService extends DebugPushService {
+  _LaunchedFromTapPushService(super.logger);
+
+  @override
+  Future<PushMessage?> getInitialMessage() async =>
+      const PushMessage(data: <String, Object?>{'route': '/paywall'});
+}
 
 void main() {
   late MockGoRouter router;
@@ -65,5 +75,27 @@ void main() {
 
       verifyNever(() => router.go(any()));
     });
+  });
+
+  test('opens the route of the notification that launched the app', () async {
+    final MockGoRouter launchRouter = MockGoRouter();
+    when(() => launchRouter.go(any())).thenReturn(null);
+    final ProviderContainer launched = ProviderContainer(
+      overrides: [
+        goRouterProvider.overrideWith((ref) => launchRouter),
+        pushServiceProvider.overrideWith(
+          (ref) => _LaunchedFromTapPushService(ref.watch(logServiceProvider)),
+        ),
+      ],
+    );
+    addTearDown(launched.dispose);
+    launched.listen(pushDeepLinkListenerProvider, (_, _) {});
+    await Future<void>.delayed(Duration.zero);
+
+    verify(() => launchRouter.go('/paywall')).called(1);
+  });
+
+  test('the stub exposes a token refresh stream', () {
+    expect(pushService().onTokenRefresh, isA<Stream<String>>());
   });
 }

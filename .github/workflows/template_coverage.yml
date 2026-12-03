@@ -1,0 +1,46 @@
+# Template coverage gate (manual-only, template repo only).
+#
+# Holds the CRAFT template itself to 100% line coverage of hand-written
+# code (generated *.g.dart / *.freezed.dart are excluded; lines that need
+# a live Firebase project or a web build are marked in the source with
+# `// coverage:ignore-start` and a reason). Run it from the Actions tab
+# ("Run workflow") or with:
+#   gh workflow run template_coverage.yml --ref <branch>
+#
+# The generator leaves this file out of generated apps: a hard 100% gate
+# would fail an app the moment its owner adds untested code. Generated
+# apps keep ci.yml, which prints the same report without a threshold.
+
+name: Template coverage
+
+on:
+  workflow_dispatch:
+
+env:
+  FLUTTER_VERSION: 3.41.9
+
+jobs:
+  coverage:
+    name: 100% coverage of hand-written code
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Run tests and enforce coverage
+        run: dart run tool/coverage.dart --min 100
+
+      - name: Upload coverage
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: template-coverage-lcov
+          path: coverage/lcov.app.info

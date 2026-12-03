@@ -20,7 +20,10 @@ class FirestoreProfileRepositoryImpl implements ProfileRepository {
   /// [firestore] defaults to [FirebaseFirestore.instance]; inject a fake
   /// in tests.
   FirestoreProfileRepositoryImpl({FirebaseFirestore? firestore})
+    // Default SDK instance needs a Firebase app; tests inject fakes.
+    // coverage:ignore-start
     : _firestore = firestore ?? FirebaseFirestore.instance;
+  // coverage:ignore-end
 
   final FirebaseFirestore _firestore;
 

@@ -26,8 +26,11 @@ class FirebaseFederatedSignIn {
     FirebaseAuth? auth,
     GoogleSignIn? googleSignIn,
     this.googleServerClientId,
-  }) : _auth = auth ?? FirebaseAuth.instance,
+  }) : // Default SDK instances need a Firebase app; tests inject fakes.
+       // coverage:ignore-start
+       _auth = auth ?? FirebaseAuth.instance,
        _googleSignIn = googleSignIn ?? GoogleSignIn.instance;
+  // coverage:ignore-end
 
   final FirebaseAuth _auth;
   final GoogleSignIn _googleSignIn;
@@ -44,7 +47,10 @@ class FirebaseFederatedSignIn {
 
   /// Signs in with Google and returns the Firebase [UserCredential].
   Future<UserCredential> signInWithGoogle() async {
+    // Web-only popup flow; unit tests run on the VM.
+    // coverage:ignore-start
     if (kIsWeb) return _auth.signInWithPopup(GoogleAuthProvider());
+    // coverage:ignore-end
 
     if (!_googleInitialized) {
       await _googleSignIn.initialize(serverClientId: googleServerClientId);
@@ -71,7 +77,10 @@ class FirebaseFederatedSignIn {
     final AppleAuthProvider provider = AppleAuthProvider()
       ..addScope('email')
       ..addScope('name');
+    // Web-only popup flow; unit tests run on the VM.
+    // coverage:ignore-start
     if (kIsWeb) return _auth.signInWithPopup(provider);
+    // coverage:ignore-end
     return _auth.signInWithProvider(provider);
   }
 

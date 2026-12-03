@@ -28,7 +28,7 @@ setup** — then you flip on Firebase, payments, or push when you're ready.
 | Onboarding module | Three-page first-run flow with persisted seen-state, wired into the startup redirect |
 | Verification | `tool/doctor.dart` static checks, debug-only Setup Status screen (runtime checks), git-tracked production-readiness checklist |
 | Docs | `guide/` walkthroughs + full architecture/setup reference in `docs/` |
-| Tests | 182 unit/widget/golden tests (74% line coverage) with reusable override patterns |
+| Tests | 268 unit/widget/golden tests covering 100% of hand-written code (`dart run tool/coverage.dart`; generated files excluded, and the few lines that need a live Firebase project are marked `coverage:ignore` with a reason) |
 
 Every module ships **disabled** behind a single config switch
 (`FirebaseConfig.enabled`, `RevenueCatConfig.enabled`) with stub
@@ -166,12 +166,15 @@ the exact folder layout, codegen, routing, and test pattern.
 ## Contributing
 
 Issues and pull requests are welcome. Before opening a PR, run
-`flutter analyze`, `flutter test`, and, if you touched module wiring,
-`cd generator && dart test && dart run craft_generator:verify_matrix
---tier quick`. Golden tests run on macOS only (they are skipped
-elsewhere); after an intentional visual change, regenerate them with
-`flutter test --update-goldens test/goldens`. Read [CLAUDE.md](CLAUDE.md)
-for the project conventions.
+`flutter analyze`, `dart run tool/coverage.dart --min 100` (runs the
+tests and keeps the template at 100% line coverage), and, if you touched
+module wiring, `cd generator && dart test && dart run
+craft_generator:verify_matrix --tier quick`. New tests that exercise a
+module's code belong to that module: add them to its `ownedPaths` in
+`generator/lib/src/module_registry.dart`. Golden tests run on macOS
+only (they are skipped elsewhere); after an intentional visual change,
+regenerate them with `flutter test --update-goldens test/goldens`. Read
+[CLAUDE.md](CLAUDE.md) for the project conventions.
 
 ## License
 

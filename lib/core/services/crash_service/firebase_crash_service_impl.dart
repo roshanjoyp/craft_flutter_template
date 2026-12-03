@@ -25,7 +25,10 @@ class FirebaseCrashServiceImpl implements CrashService {
   /// [crashlytics] defaults to [FirebaseCrashlytics.instance]; inject a
   /// fake in tests.
   FirebaseCrashServiceImpl(this._logger, {FirebaseCrashlytics? crashlytics})
+    // Default SDK instance needs a Firebase app; tests inject fakes.
+    // coverage:ignore-start
     : _crashlytics = crashlytics ?? FirebaseCrashlytics.instance;
+  // coverage:ignore-end
 
   final LogService _logger;
   final FirebaseCrashlytics _crashlytics;

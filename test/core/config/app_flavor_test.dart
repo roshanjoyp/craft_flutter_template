@@ -1,5 +1,6 @@
 import 'package:craft_flutter_template/core/config/app_env.dart';
 import 'package:craft_flutter_template/core/config/app_flavor.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -44,5 +45,9 @@ void main() {
       expect(AppEnv.staging.displayName, 'Staging');
       expect(AppEnv.production.displayName, 'Production');
     });
+  });
+
+  test('isDebugBuild follows the compile mode', () {
+    expect(AppEnv.production.isDebugBuild, kDebugMode);
   });
 }

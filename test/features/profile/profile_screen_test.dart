@@ -32,6 +32,13 @@ class FailingProfileRepository implements ProfileRepository {
       const Failure<void>(_exception);
 }
 
+/// The stub profile store, but every save is rejected.
+class RejectingSaveProfileRepository extends StubProfileRepository {
+  @override
+  Future<Result<void>> saveProfile(ProfileEntity profile) async =>
+      const Failure<void>(AppException(message: 'Save rejected.'));
+}
+
 void main() {
   Widget buildScreen(ProfileRepository repository) => ProviderScope(
     overrides: [
@@ -84,6 +91,21 @@ void main() {
         findsOneWidget,
       );
       expect(find.text('Retry'), findsOneWidget);
+
+      await tester.tap(find.text('Retry'));
+      await tester.pump();
+      await tester.pump();
+      expect(find.byType(AppError), findsOneWidget);
+    });
+
+    testWidgets('a failed save shows the error message', (tester) async {
+      await tester.pumpWidget(buildScreen(RejectingSaveProfileRepository()));
+      await tester.pump();
+
+      await tester.tap(find.text('Save profile'));
+      await tester.pump();
+      await tester.pump();
+      expect(find.text('Save rejected.'), findsOneWidget);
     });
   });
 }

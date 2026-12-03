@@ -26,8 +26,11 @@ class FirebaseAuthRepositoryImpl implements AuthRepository {
   FirebaseAuthRepositoryImpl({
     FirebaseAuth? auth,
     FirebaseFederatedSignIn? federated,
-  }) : _auth = auth ?? FirebaseAuth.instance,
+  }) : // Default SDK instances need a Firebase app; tests inject fakes.
+       // coverage:ignore-start
+       _auth = auth ?? FirebaseAuth.instance,
        _federated = federated ?? FirebaseFederatedSignIn();
+  // coverage:ignore-end
 
   final FirebaseAuth _auth;
   final FirebaseFederatedSignIn _federated;

@@ -72,5 +72,35 @@ void main() {
       expect(find.text('Rotate staging keys'), findsOneWidget);
       expect(find.text('Owner: sam'), findsOneWidget);
     });
+
+    testWidgets('shows an error with retry when the checklist fails', (
+      WidgetTester tester,
+    ) async {
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            readinessChecklistProvider.overrideWith(
+              (Ref ref) async => throw StateError('bundle broken'),
+            ),
+          ],
+          child: const MaterialApp(home: Scaffold(body: ReadinessTabWidget())),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.textContaining('bundle broken'), findsOneWidget);
+      await tester.tap(find.text('Retry'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('bundle broken'), findsOneWidget);
+    });
+  });
+
+  test('loads and parses the bundled checklist.yaml', () async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    final ProviderContainer container = ProviderContainer();
+    addTearDown(container.dispose);
+    final ChecklistDocument doc = await container.read(
+      readinessChecklistProvider.future,
+    );
+    expect(doc.entries, isNotEmpty);
   });
 }

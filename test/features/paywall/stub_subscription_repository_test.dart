@@ -1,6 +1,7 @@
 import 'package:craft_flutter_template/features/paywall/data/subscription_repository_impl.dart';
 import 'package:craft_flutter_template/features/paywall/domain/paywall_offering_entity.dart';
 import 'package:craft_flutter_template/features/paywall/domain/subscription_status_entity.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -57,6 +58,15 @@ void main() {
         expect(result.isSuccess, isTrue);
         expect(result.getOrNull()?.isSubscribed, isFalse);
       },
+    );
+  });
+
+  test('the provider binds the stub by default', () {
+    final ProviderContainer container = ProviderContainer();
+    addTearDown(container.dispose);
+    expect(
+      container.read(subscriptionRepositoryProvider),
+      isA<StubSubscriptionRepository>(),
     );
   });
 }

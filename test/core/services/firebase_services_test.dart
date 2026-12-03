@@ -6,7 +6,7 @@ import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
-import 'debug_services_test.dart' show RecordingLogService;
+import '../../helpers/recording_log_service.dart';
 
 /// Mocktail mock of the Crashlytics SDK.
 class MockFirebaseCrashlytics extends Mock implements FirebaseCrashlytics {}
@@ -70,6 +70,23 @@ void main() {
       await service.recordError(StateError('boom'), null);
       expect(logger.lines.single, contains('recordError failed'));
     });
+
+    test(
+      'breadcrumbs and user ids fail quietly, even if logging fails',
+      () async {
+        when(() => crashlytics.log(any())).thenThrow(StateError('down'));
+        when(
+          () => crashlytics.setUserIdentifier(any()),
+        ).thenThrow(StateError('down'));
+
+        await service.log('breadcrumb');
+        await service.setUserIdentifier('user-1');
+        expect(logger.lines, hasLength(2));
+
+        logger.shouldThrow = true; // falls back to debugPrint
+        await service.log('breadcrumb');
+      },
+    );
   });
 
   group('FirebaseAnalyticsServiceImpl', () {

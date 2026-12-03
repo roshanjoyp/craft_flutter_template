@@ -24,7 +24,7 @@ import 'package:purchases_flutter/purchases_flutter.dart';
 /// `AppFlavor.instance.env` inside [initialize].
 class RevenueCatConfig {
   /// Not instantiable — all members are static.
-  const RevenueCatConfig._();
+  const RevenueCatConfig._(); // coverage:ignore-line
 
   /// Whether RevenueCat is enabled for this app.
   ///
@@ -63,6 +63,9 @@ class RevenueCatConfig {
   /// Must be called after `WidgetsFlutterBinding.ensureInitialized()`
   /// and before any RevenueCat-backed repository is used. Debug log
   /// level is enabled outside production to aid sandbox testing.
+  // coverage:ignore-start
+  // Configures the native store SDK: runs only on a device with
+  // RevenueCat enabled.
   static Future<void> initialize() async {
     if (!enabled || !isPlatformSupported) return;
     await Purchases.setLogLevel(
@@ -75,4 +78,6 @@ class RevenueCatConfig {
         : appleApiKey;
     await Purchases.configure(PurchasesConfiguration(apiKey));
   }
+
+  // coverage:ignore-end
 }

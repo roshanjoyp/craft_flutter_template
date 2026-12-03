@@ -39,13 +39,16 @@ when it is. Rebuild and redeploy it whenever the template's UI changes.
 ## Keeping it honest
 
 The copy states checkable facts: 4 optional modules
-(`generator/lib/src/module_registry.dart`), 182 tests / 74% line coverage
-(`flutter test --coverage`, excluding `*.g.dart` / `*.freezed.dart`; README
-feature matrix), 12 verified module combinations
-(`dart run craft_generator:verify_matrix --tier full`). If any of those
-numbers change, update the metrics row, the meta/JSON-LD descriptions, and
-the "Why this one" / "In every project" sections here too. Last checked
-2026-12-03.
+(`generator/lib/src/module_registry.dart`), 268 tests covering 100% of
+hand-written code (`dart run tool/coverage.dart`, which excludes `*.g.dart` /
+`*.freezed.dart` and honours the `coverage:ignore` markers; README feature
+matrix), 12 verified module combinations
+(`dart run craft_generator:verify_matrix --tier full`). The "What 100%
+counts" section lists every exclusion: 345 generated lines, 47 marked
+source lines, and 98.8–99.6% in generated apps without Firebase. If any of
+those numbers change, update the metrics row, the meta/JSON-LD descriptions,
+the "Why this one" / "In every project" / "What 100% counts" sections here
+too. Last checked 2026-12-03.
 
 This directory is product-internal: `generator/lib/src/staging.dart` denies
 `landing/` so it never ships inside generated project zips.

@@ -32,7 +32,10 @@ class FirebasePushServiceImpl implements PushService {
     this._permissions,
     this._logger, {
     FirebaseMessaging? messaging,
-  }) : _messaging = messaging ?? FirebaseMessaging.instance;
+  }) : // Default SDK instance needs a Firebase app; tests inject fakes.
+       // coverage:ignore-start
+       _messaging = messaging ?? FirebaseMessaging.instance;
+  // coverage:ignore-end
 
   final PermissionService _permissions;
   final LogService _logger;
@@ -43,9 +46,12 @@ class FirebasePushServiceImpl implements PushService {
   ///
   /// Called from `main.dart` right after Firebase initialization — the
   /// handler must be registered before any message can arrive.
+  // coverage:ignore-start
+  // Registers with the native FCM plugin: needs a device and a Firebase app.
   static void registerBackgroundHandler() {
     FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
   }
+  // coverage:ignore-end
 
   /// Maps an FCM [RemoteMessage] into the vendor-agnostic [PushMessage].
   static PushMessage mapRemoteMessage(RemoteMessage message) => PushMessage(

@@ -23,7 +23,10 @@ class FirebaseAnalyticsServiceImpl implements AnalyticsService {
   /// [analytics] defaults to [FirebaseAnalytics.instance]; inject a fake
   /// in tests.
   FirebaseAnalyticsServiceImpl(this._logger, {FirebaseAnalytics? analytics})
+    // Default SDK instance needs a Firebase app; tests inject fakes.
+    // coverage:ignore-start
     : _analytics = analytics ?? FirebaseAnalytics.instance;
+  // coverage:ignore-end
 
   final LogService _logger;
   final FirebaseAnalytics _analytics;

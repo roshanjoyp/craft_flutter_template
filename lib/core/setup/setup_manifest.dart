@@ -17,7 +17,7 @@ export 'package:craft_flutter_template/core/setup/setup_step.dart';
 /// listing it here.
 class SetupManifest {
   /// Not instantiable — all members are static.
-  const SetupManifest._();
+  const SetupManifest._(); // coverage:ignore-line
 
   /// Every declared setup step across all modules, in module order.
   static const List<SetupStep> allSteps = [

@@ -8,7 +8,7 @@
        everywhere in this head block (canonical, og:url, og:image, JSON-LD),
        and drop a real 1200x630 og-image.png next to this file. -->
   <title>CRAFT — Clean Riverpod Architecture Flutter Template</title>
-  <meta name="description" content="Production-grade Flutter starter template: clean architecture, Riverpod codegen, Firebase auth, RevenueCat paywall, push notifications, 182 tests at 74% line coverage, and a doctor CLI that verifies your setup. Free and open source (MIT): clone it, pick your modules in a local setup page, and generate only what you chose.">
+  <meta name="description" content="Production-grade Flutter starter template: clean architecture, Riverpod codegen, Firebase auth, RevenueCat paywall, push notifications, 268 tests covering 100% of hand-written code, and a doctor CLI that verifies your setup. Free and open source (MIT): clone it, pick your modules in a local setup page, and generate only what you chose.">
   <link rel="canonical" href="https://craft.example.com/">
   <meta name="theme-color" content="#17181c">
 
@@ -34,7 +34,7 @@
     "url": "https://craft.example.com/",
     "isAccessibleForFree": true,
     "license": "https://opensource.org/licenses/MIT",
-    "description": "A free, open-source, configurable production-grade Flutter starter template. Clean architecture per feature, Riverpod code generation, Firebase auth, RevenueCat subscriptions, FCM push, onboarding — composed per project, with 182 committed tests and a setup-verifying doctor CLI.",
+    "description": "A free, open-source, configurable production-grade Flutter starter template. Clean architecture per feature, Riverpod code generation, Firebase auth, RevenueCat subscriptions, FCM push, onboarding — composed per project, with 268 committed tests covering 100% of hand-written code and a setup-verifying doctor CLI.",
     "softwareHelp": {
       "@type": "CreativeWork",
       "name": "CRAFT guide and setup documentation"
@@ -393,6 +393,7 @@
       <li><a href="#essentials">Essentials</a></li>
       <li><a href="#process">Process</a></li>
       <li><a href="#inside">Inside</a></li>
+      <li><a href="#coverage">Coverage</a></li>
     </ul>
     <a class="btn ghost" href="https://github.com/roshanjoyp/craft_flutter_template" style="padding: 10px 20px 9px 24px;">GitHub</a>
   </div>
@@ -414,7 +415,7 @@
 <div class="wrap">
   <div class="metrics" role="list" aria-label="Template numbers">
     <div role="listitem"><span class="num">04</span><span class="lbl">Optional modules</span></div>
-    <div role="listitem"><span class="num">182</span><span class="lbl">Committed tests · 74% coverage</span></div>
+    <div role="listitem"><span class="num">100%</span><span class="lbl">Line coverage<br>268 tests</span></div>
     <div role="listitem"><span class="num">12</span><span class="lbl">Module combos compile-verified</span></div>
     <div role="listitem"><span class="num">01</span><span class="lbl">Command to set up your app</span></div>
   </div>
@@ -451,9 +452,10 @@
       <p class="them"><span class="cmp-mobile-lbl">The usual template</span>"Well
       tested" as a listing bullet; no <code class="mono">test/</code> directory
       in the zip. You inherit refactoring risk on day one.</p>
-      <p class="us"><span class="cmp-mobile-lbl">Craft</span><b>182 unit, widget,
-      and golden tests at 74% line coverage</b>, committed and written as the
-      pattern to copy for your own features — provider overrides included.</p>
+      <p class="us"><span class="cmp-mobile-lbl">Craft</span><b>268 unit, widget,
+      and golden tests covering 100% of hand-written code</b>, committed and
+      written as the pattern to copy for your own features. <a href="#coverage">What
+      the number counts</a>.</p>
     </div>
     <div class="cmp">
       <h3>Setup you can verify</h3>
@@ -682,8 +684,28 @@
       <div><h3>Riverpod + go_router</h3><p>Code-generated providers and typed routing. No flavor menu of state managers — one good way, documented.</p></div>
       <div><h3>Result-typed errors</h3><p>Every repository returns <code>Result&lt;T&gt;</code>. Failures are values, not surprises three layers up.</p></div>
       <div><h3>Service layer</h3><p>Logging, analytics, crash reporting, storage, permissions, connectivity, HTTP networking — behind interfaces with stub and real implementations, swappable per backend.</p></div>
-      <div><h3>Tests that exist</h3><p>182 tests, 74% line coverage: unit, widget, provider, and golden tests, written as the pattern for your own features.</p></div>
+      <div><h3>Tests that exist</h3><p>268 unit, widget, provider, and golden tests covering every line of hand-written code, written as the pattern for your own features.</p></div>
       <div><h3>Guide + doctor</h3><p>Walkthroughs for the codebase, setup guides only for the modules you chose, plus a setup doctor and a production-readiness checklist.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="coverage" aria-labelledby="coverage-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="num">.06</span>
+      <h2 id="coverage-title">What 100% counts</h2>
+      <p class="lede">The tests run 1,690 of 1,690 lines of hand-written code.
+      A coverage number is only honest if you can see what it leaves out, so
+      here is everything that is not in the count, and why.</p>
+    </div>
+    <div class="inside">
+      <div><h3>Generated code</h3><p>Excluded. The <code>*.g.dart</code> and <code>*.freezed.dart</code> files (345 lines) are written by build_runner for Riverpod, Freezed, and JSON. Nobody edits them, and the packages that generate them test them.</p></div>
+      <div><h3>Lines that need a real Firebase project</h3><p>Excluded. These are the default SDK instances such as <code>FirebaseAuth.instance</code> (tests pass in fakes instead), <code>Firebase.initializeApp</code>, RevenueCat's store setup, FCM background registration, and the Setup Status "Firebase is running" result. They only run on a device with your project configured.</p></div>
+      <div><h3>Web-only and unreachable lines</h3><p>Excluded. These are the browser sign-in popups (tests run on the Dart VM), the update check's error path (it cannot fail until you write the real check), and private constructors of static-only config classes, which are never called by design.</p></div>
+      <div><h3>Marked, not hidden</h3><p>Those last two groups add up to 47 source lines, under 3% of the code. Each one sits between <code>coverage:ignore</code> comments with its reason next to it, so a reviewer can find and question every exclusion.</p></div>
+      <div><h3>What it doesn't prove</h3><p>Line coverage means every line ran under a test, not that every behavior is right. SDK calls are tested against fakes, so the in-app Setup Status screen checks the live Firebase and store wiring on a real device. Golden screenshots are compared on macOS only.</p></div>
+      <div><h3>In your generated app</h3><p>Apps generated with Firebase stay at 100%. Without it, apps measure 98.8–99.6%, because the Setup Status code that lists Firebase's in-app checks has nothing to list. Run <code>dart run tool/coverage.dart</code> to see your own number. CI prints the same report.</p></div>
     </div>
   </div>
 </section>
@@ -691,7 +713,7 @@
 <section class="bottom-cta" id="start" aria-label="Get started">
   <div class="wrap">
     <div class="sec-head">
-      <span class="num">.06</span>
+      <span class="num">.07</span>
       <h2>Skip the first three weeks</h2>
       <p class="lede">Clone, pick your modules, run the doctor, ship features.</p>
       <p class="lede"><code class="mono" style="word-break: break-all;">git clone https://github.com/roshanjoyp/craft_flutter_template.git craft &amp;&amp; cd craft &amp;&amp; dart run tool/setup_ui.dart</code></p>

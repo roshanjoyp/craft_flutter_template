@@ -23,7 +23,7 @@ import 'package:firebase_core/firebase_core.dart';
 /// 2. Flip [enabled] to `true`.
 class FirebaseConfig {
   /// Not instantiable — all members are static.
-  const FirebaseConfig._();
+  const FirebaseConfig._(); // coverage:ignore-line
 
   /// Whether Firebase is enabled for this app.
   ///
@@ -54,8 +54,12 @@ class FirebaseConfig {
   /// Errors are deliberately not caught here: a misconfigured Firebase
   /// setup should fail loudly at startup, where the global error handlers
   /// in `main.dart` will surface it.
+  // coverage:ignore-start
+  // Needs a real Firebase project: tests can't run it without one.
   static Future<void> initialize() async {
     if (!enabled) return;
     await Firebase.initializeApp(options: currentOptions);
   }
+
+  // coverage:ignore-end
 }

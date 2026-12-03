@@ -24,7 +24,7 @@ import 'package:craft_flutter_template/core/config/app_flavor.dart';
 /// installed apps cannot be re-pointed by shipping new code.
 class NetworkConfig {
   /// Not instantiable — all members are static.
-  const NetworkConfig._();
+  const NetworkConfig._(); // coverage:ignore-line
 
   /// Whether the real HTTP network layer is enabled for this app.
   ///

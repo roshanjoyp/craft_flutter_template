@@ -11,7 +11,11 @@ void main() {
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);
     return tester.pumpWidget(
-      const ProviderScope(child: MaterialApp(home: SetupStatusScreen())),
+      ProviderScope(
+        // Built at runtime (not const) so the constructor itself executes.
+        // ignore: prefer_const_constructors
+        child: MaterialApp(home: SetupStatusScreen()),
+      ),
     );
   }
 
