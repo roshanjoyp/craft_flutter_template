@@ -1,4 +1,4 @@
-/// Generation request: buyer identity + module selection.
+/// Generation request: app identity + module selection.
 library;
 
 import 'dart:convert';
@@ -40,7 +40,7 @@ class GeneratorConfig {
   /// Selection per module id; every id in [kModules] has an entry.
   final Map<String, bool> modules;
 
-  /// Module ids the buyer excluded.
+  /// Module ids left out of the generated project.
   Set<String> get excluded => {
     for (final entry in modules.entries)
       if (!entry.value) entry.key,

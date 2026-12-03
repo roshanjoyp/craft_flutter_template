@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>CRAFT — Create your app</title>
+<!--
+  Local setup page, served by `dart run tool/setup_ui.dart`.
+  Single file, zero external requests. Design tokens and layout follow
+  docs/design/configurator_mockup.html. Module data comes from the
+  generator's catalogue (GET /api/catalogue) — never duplicate it here.
+-->
+<style>
+  :root {
+    --bg: #17181c; --panel: #1d1f25; --panel-deep: #14151a;
+    --fg: #f2f2ef; --muted: #8d8f96; --line: #2b2d34; --bad: #e0837a;
+    --disp: Futura, "Century Gothic", "Trebuchet MS", sans-serif;
+    --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 16px; line-height: 1.7; -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible { outline: 1px solid var(--fg); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  .wrap { max-width: 1120px; margin: 0 auto; padding-inline: 32px; }
+  .micro, .field label, .group-label, .tabs button, .tag, .chip, .opt {
+    font-family: var(--disp); text-transform: uppercase; color: var(--muted);
+  }
+  .micro { font-size: 0.75rem; letter-spacing: 0.2em; }
+  .mono, pre, code { font-family: var(--mono); }
+
+  nav { border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+  .logo {
+    font-family: var(--disp); font-size: 0.8125rem; font-weight: 700;
+    letter-spacing: 0.18em; line-height: 1.25; border: 1px solid var(--fg);
+    padding: 6px 8px 5px 9px; text-align: center;
+  }
+  .status { display: flex; gap: 10px; align-items: center; }
+  .dot { width: 7px; height: 7px; background: var(--fg); }
+  .status.down .dot { background: var(--bad); }
+  .banner {
+    display: none; border: 1px solid var(--bad); color: var(--bad);
+    padding: 14px 18px; margin-top: 28px; font-size: 1rem;
+  }
+  .banner.show { display: block; }
+
+  header { text-align: center; padding: 72px 0 64px; }
+  header h1 {
+    font-family: var(--disp); font-weight: 500; font-size: clamp(1.4rem, 3vw, 2rem);
+    letter-spacing: 0.3em; padding-left: 0.3em; text-transform: uppercase; margin: 18px 0 0;
+  }
+  header p { color: var(--muted); max-width: 54ch; margin: 20px auto 0; font-size: 1.0625rem; }
+
+  .grid {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+    gap: clamp(40px, 6vw, 88px); align-items: start; padding-bottom: 120px;
+  }
+  @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } }
+
+  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 36px; }
+  @media (max-width: 560px) { .fields { grid-template-columns: 1fr; } }
+  .wide { grid-column: 1 / -1; }
+  .field label { display: block; font-size: 0.75rem; letter-spacing: 0.2em; margin-bottom: 6px; }
+  .field input {
+    width: 100%; background: transparent; color: var(--fg); font: inherit;
+    font-size: 1.0625rem; border: none; border-bottom: 1px solid var(--line); padding: 8px 0 10px;
+  }
+  .field input:focus { border-bottom-color: var(--fg); outline: none; }
+  .field.bad input { border-bottom-color: var(--bad); }
+  .hint { font-size: 0.875rem; color: var(--muted); margin-top: 6px; min-height: 1.2em; }
+  .field.bad .hint { color: var(--bad); }
+  .pkg { font-family: var(--mono); font-size: 0.875rem; color: var(--muted); }
+  .pkg b { color: var(--fg); }
+  .linkish {
+    background: none; border: none; color: var(--muted); cursor: pointer;
+    font: inherit; font-size: 0.875rem; text-decoration: underline; padding: 0 0 0 10px;
+  }
+
+  .group-label { font-size: 0.75rem; letter-spacing: 0.2em; margin: 56px 0 0; padding-bottom: 14px; }
+  .chips { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+  .chip {
+    background: none; border: 1px solid var(--line); cursor: pointer;
+    font-size: 0.75rem; letter-spacing: 0.24em; padding: 8px 14px 7px 16px;
+  }
+  .chip:hover { color: var(--fg); border-color: var(--fg); }
+  .mod {
+    display: grid; grid-template-columns: 18px 1fr; gap: 20px; padding: 24px 0;
+    border-top: 1px solid var(--line); cursor: pointer; transition: opacity 0.18s ease;
+  }
+  .mod:last-of-type { border-bottom: 1px solid var(--line); }
+  .mod:has(input:not(:checked)) { opacity: 0.4; }
+  .mod:hover { opacity: 1; }
+  input[type="checkbox"], input[type="radio"] {
+    appearance: none; -webkit-appearance: none; width: 15px; height: 15px;
+    margin: 4px 0 0; border: 1px solid var(--fg); background: transparent; cursor: pointer; flex: none;
+  }
+  input:checked { background: var(--fg); box-shadow: inset 0 0 0 3px var(--bg); }
+  .mod .name { font-family: var(--disp); font-weight: 500; font-size: 0.9375rem; letter-spacing: 0.18em; text-transform: uppercase; }
+  .mod .desc { color: var(--muted); font-size: 1rem; margin-top: 6px; display: block; }
+  .mod .note { font-size: 0.875rem; color: var(--fg); margin-top: 8px; display: block; }
+  .mod .deps { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); margin-top: 12px; display: block; }
+  .mod .deps span { border: 1px solid var(--line); padding: 3px 9px; margin: 0 8px 6px 0; display: inline-block; }
+
+  .opts { border-top: 1px solid var(--line); }
+  .opt-row {
+    display: grid; grid-template-columns: 18px 1fr; gap: 20px; padding: 18px 0;
+    border-bottom: 1px solid var(--line); cursor: pointer;
+  }
+  .opt { font-size: 0.8125rem; letter-spacing: 0.22em; color: var(--fg); }
+  .opt-row small { display: block; color: var(--muted); font-size: 0.9375rem; margin-top: 2px; }
+
+  .preview { position: sticky; top: 28px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 40px 80px rgba(0,0,0,.5); }
+  @media (max-width: 960px) { .preview { position: static; } }
+  .preview-head { padding: 26px 28px 0; }
+  .preview-head .file { font-family: var(--mono); font-size: 0.9375rem; font-weight: 700; word-break: break-all; }
+  .preview-head .sum { font-size: 0.8125rem; color: var(--muted); margin-top: 4px; }
+  .tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--line); margin-top: 22px; }
+  .tabs button {
+    background: none; border: none; cursor: pointer; font-size: 0.75rem;
+    padding: 12px 10px; border-bottom: 1px solid transparent; margin-bottom: -1px;
+    white-space: nowrap; letter-spacing: 0.14em;
+  }
+  .tabs button[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--fg); }
+  .pane { padding: 24px 28px; min-height: 340px; max-height: 420px; overflow-y: auto; background: var(--panel-deep); }
+  pre { margin: 0; font-size: 0.75rem; line-height: 1.95; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .add { color: var(--fg); font-weight: 700; }
+  .dim { color: var(--muted); }
+  .err { color: var(--bad); }
+  .steps { list-style: none; margin: 0; padding: 0; }
+  .steps li {
+    display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: baseline;
+    padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 0.9375rem;
+  }
+  .steps li:last-child { border-bottom: none; }
+  .tag { font-size: 0.75rem; letter-spacing: 0.24em; padding: 3px 8px 2px 10px; white-space: nowrap; }
+  .tag.doctor { background: var(--fg); color: var(--bg); }
+  .tag.guided { border: 1px solid var(--line); }
+  .foot { border-top: 1px solid var(--line); padding: 22px 28px; }
+  .foot .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .foot .msg { font-size: 0.9375rem; color: var(--muted); margin-top: 12px; }
+  .foot .msg.err { color: var(--bad); }
+  .btn {
+    background: var(--fg); color: var(--bg); font-family: var(--disp); font-size: 0.8125rem;
+    font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; padding: 14px 28px 13px 30px;
+    border: 1px solid var(--fg); cursor: pointer; transition: background .15s, color .15s;
+  }
+  .btn:hover:not(:disabled) { background: transparent; color: var(--fg); }
+  .btn.ghost { background: transparent; color: var(--fg); padding: 11px 18px 10px 20px; font-size: 0.75rem; }
+  .btn.ghost:hover { background: var(--fg); color: var(--bg); }
+  .btn:disabled { opacity: 0.35; cursor: not-allowed; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <span class="logo">CRA<br>FT</span>
+    <span class="status micro" id="status"><span class="dot"></span><span id="statusText">Local setup</span></span>
+  </div>
+</nav>
+
+<main class="wrap">
+  <div class="banner" id="banner"></div>
+  <header>
+    <span class="micro">New Flutter app</span>
+    <h1>Create your app</h1>
+    <p>Name it, pick the modules you want, and generate. Everything runs on
+    this computer — you get a ready-to-open project folder.</p>
+  </header>
+
+  <div class="grid">
+    <form id="form" novalidate autocomplete="off">
+      <div class="fields">
+        <div class="field" id="f-appName">
+          <label for="appName">App name</label>
+          <input id="appName" value="My App" spellcheck="false">
+          <div class="hint"></div>
+        </div>
+        <div class="field" id="f-org">
+          <label for="org">Organization</label>
+          <input id="org" value="com.example" placeholder="com.yourcompany" spellcheck="false" title="Reverse domain, e.g. com.yourcompany">
+          <div class="hint"></div>
+        </div>
+        <div class="field wide" id="f-description">
+          <label for="description">Description — one line</label>
+          <input id="description" value="A production-grade Flutter app built on CRAFT." spellcheck="false">
+          <div class="hint"></div>
+        </div>
+        <div class="field wide" id="f-packageId">
+          <div class="pkg" id="pkgView">package id: <b id="pkgOut"></b><button type="button" class="linkish" id="pkgEdit">edit</button></div>
+          <div id="pkgEditor" hidden>
+            <label for="packageId">Package / bundle id</label>
+            <input id="packageId" spellcheck="false">
+          </div>
+          <div class="hint"></div>
+        </div>
+      </div>
+
+      <p class="group-label">Modules</p>
+      <div class="chips" id="presets">
+        <button type="button" class="chip" data-preset="none">Minimal</button>
+        <button type="button" class="chip" data-preset="firebase">Firebase</button>
+        <button type="button" class="chip" data-preset="all">Everything</button>
+      </div>
+      <div id="moduleList"><p class="dim">Loading modules…</p></div>
+
+      <p class="group-label">Where to create it</p>
+      <div class="fields">
+        <div class="field wide" id="f-outParent">
+          <label for="outParent">Inside this folder</label>
+          <input id="outParent" spellcheck="false">
+          <div class="hint"></div>
+        </div>
+        <div class="field wide" id="f-folderName">
+          <label for="folderName">Project folder name</label>
+          <input id="folderName" spellcheck="false">
+          <div class="hint"></div>
+        </div>
+      </div>
+
+      <p class="group-label">Checks before handing it over</p>
+      <div class="opts" id="gates">
+        <label class="opt-row"><input type="radio" name="gate" value="analyze" checked>
+          <span><span class="opt">Quick</span><small>flutter pub get + flutter analyze — about a minute. Recommended.</small></span></label>
+        <label class="opt-row"><input type="radio" name="gate" value="test">
+          <span><span class="opt">Full</span><small>Also runs the whole test suite — a few minutes.</small></span></label>
+        <label class="opt-row"><input type="radio" name="gate" value="none">
+          <span><span class="opt">None</span><small>Fastest. Skips verification; use when Flutter isn't installed yet.</small></span></label>
+        <label class="opt-row"><input type="checkbox" id="zip">
+          <span><span class="opt">Also make a zip</span><small>Handy for sharing or archiving. The folder is created either way.</small></span></label>
+      </div>
+    </form>
+
+    <aside class="preview" aria-label="Preview of the generated project">
+      <div class="preview-head">
+        <div class="file" id="outName"></div>
+        <div class="sum" id="summary"></div>
+        <div class="tabs" role="tablist" id="tabs">
+          <button role="tab" aria-selected="true" data-pane="files">Files</button>
+          <button role="tab" aria-selected="false" data-pane="pubspec">pubspec</button>
+          <button role="tab" aria-selected="false" data-pane="steps">Setup steps</button>
+          <button role="tab" aria-selected="false" data-pane="log" id="logTab" hidden>Progress</button>
+        </div>
+      </div>
+      <div class="pane" data-pane="files"><pre id="treeOut"></pre></div>
+      <div class="pane" data-pane="pubspec" hidden><pre id="pubspecOut"></pre></div>
+      <div class="pane" data-pane="steps" hidden><ol class="steps" id="stepsOut"></ol></div>
+      <div class="pane" data-pane="log" hidden><pre id="logOut"></pre></div>
+      <div class="foot">
+        <div class="row" id="idleActions"><button class="btn" id="generate" type="button">Generate</button></div>
+        <div class="row" id="doneActions" hidden>
+          <button class="btn ghost" type="button" id="openFolder">Open folder</button>
+          <button class="btn ghost" type="button" id="downloadZip" hidden>Download zip</button>
+          <button class="btn ghost" type="button" id="copyRun">Copy run command</button>
+          <button class="btn ghost" type="button" id="copyPrompt">Copy AI prompt</button>
+          <button class="btn ghost" type="button" id="again">Start over</button>
+        </div>
+        <div class="msg" id="msg"></div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+// The token arrives in the URL once; keep it for reloads, then hide it.
+const params = new URLSearchParams(location.search);
+const TOKEN = params.get("t") || sessionStorage.getItem("craftToken") || "";
+sessionStorage.setItem("craftToken", TOKEN);
+if (params.has("t")) history.replaceState(null, "", "/");
+
+const state = { catalogue: null, selected: {}, pkgTouched: false, folderTouched: false, job: null, sep: "/" };
+const PACKAGE_RE = /^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*){2,}$/;
+const ORG_RE = /^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$/;
+const FOLDER_RE = /^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$/;
+
+async function api(path, options = {}) {
+  const res = await fetch("/api/" + path, {
+    ...options,
+    headers: { "x-craft-token": TOKEN, "content-type": "application/json" },
+  });
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) throw Object.assign(new Error(body.error || res.statusText), { status: res.status });
+  return body;
+}
+
+function snake(s) {
+  let out = s.trim().toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
+  if (/^[0-9]/.test(out)) out = "app_" + out;
+  return out || "my_app";
+}
+const appSnake = () => snake($("appName").value);
+const packageId = () => state.pkgTouched ? $("packageId").value.trim() : $("org").value.trim() + "." + appSnake().replace(/_/g, "");
+const folderName = () => state.folderTouched ? $("folderName").value.trim() : appSnake();
+const modules = () => state.catalogue ? state.catalogue.modules : [];
+const enabled = () => modules().filter((m) => state.selected[m.id]);
+
+// ---- Validation (mirrors generator/lib/src/config.dart; the server re-checks) ----
+function problems() {
+  const p = {};
+  const name = $("appName").value.trim();
+  if (name.length < 2 || name.length > 50) p.appName = "2–50 characters";
+  if (!state.pkgTouched && !ORG_RE.test($("org").value.trim())) p.org = "Like com.yourcompany — lowercase, dot-separated";
+  if (!PACKAGE_RE.test(packageId())) p.packageId = "Must look like com.example.myapp (lowercase, 3+ parts)";
+  const d = $("description").value.trim();
+  if (d.length < 10 || d.length > 180) p.description = "10–180 characters";
+  if (!$("outParent").value.trim()) p.outParent = "Choose a folder";
+  if (!FOLDER_RE.test(folderName())) p.folderName = "Letters, digits, _ - . only";
+  return p;
+}
+
+function showProblems(p) {
+  for (const key of ["appName", "org", "description", "packageId", "outParent", "folderName"]) {
+    const field = $("f-" + key);
+    field.classList.toggle("bad", !!p[key]);
+    field.querySelector(".hint").textContent = p[key] || "";
+  }
+  $("generate").disabled = Object.keys(p).length > 0 || !state.catalogue || !!state.job;
+}
+
+// ---- Modules ----
+function toggle(id, on) {
+  state.selected[id] = on;
+  const notes = {};
+  for (const m of modules()) {
+    // Turning a module on turns on what it needs; turning one off turns off its dependants.
+    if (on && m.id === id) for (const r of m.requires) { state.selected[r] = true; notes[r] = "Turned on — " + m.name + " needs it."; }
+    if (!on && m.requires.includes(id) && state.selected[m.id]) { state.selected[m.id] = false; notes[m.id] = "Turned off — it needs " + byId(id).name + "."; }
+  }
+  renderModules(notes);
+  render();
+}
+const byId = (id) => modules().find((m) => m.id === id);
+
+function renderModules(notes = {}) {
+  const groups = [...new Set(modules().map((m) => m.group))];
+  let html = "";
+  for (const g of groups) {
+    html += '<p class="group-label">' + esc(g) + "</p>";
+    for (const m of modules().filter((x) => x.group === g)) {
+      const needs = m.requires.map((r) => byId(r).name).join(", ");
+      html += '<label class="mod"><input type="checkbox" data-id="' + esc(m.id) + '"' + (state.selected[m.id] ? " checked" : "") + ">" +
+        '<span><span class="name">' + esc(m.name) + '</span><span class="desc">' + esc(m.description) +
+        (needs ? " Needs " + esc(needs) + "." : "") + "</span>" +
+        (notes[m.id] ? '<span class="note">' + esc(notes[m.id]) + "</span>" : "") +
+        (m.pubspecDeps.length ? '<span class="deps">' + m.pubspecDeps.map((d) => "<span>" + esc(d) + "</span>").join("") + "</span>" : "") +
+        "</span></label>";
+    }
+  }
+  $("moduleList").innerHTML = html;
+  $("moduleList").querySelectorAll("input").forEach((cb) => cb.addEventListener("change", () => toggle(cb.dataset.id, cb.checked)));
+}
+
+// ---- Preview ----
+function render() {
+  const on = enabled();
+  const c = state.catalogue || { baseDeps: [], baseTree: [] };
+  const deps = [...new Set(on.flatMap((m) => m.pubspecDeps))].sort();
+  const steps = on.flatMap((m) => m.steps);
+  $("pkgOut").textContent = packageId();
+  if (!state.folderTouched) $("folderName").value = appSnake();
+  $("outName").textContent = ($("outParent").value.trim().replace(/[\\/]+$/, "") || "…") + state.sep + folderName();
+  $("summary").textContent = on.length + " modules · " + (c.baseDeps.length + deps.length) + " dependencies · " + steps.length + " setup steps";
+
+  let tree = '<span class="dim">' + esc(folderName()) + "/\n" + c.baseTree.map((l) => "  " + esc(l)).join("\n") + "\n</span>";
+  for (const m of on) for (const f of m.addedFiles) tree += '<span class="add">+&nbsp;</span>' + esc(f) + "\n";
+  $("treeOut").innerHTML = tree;
+
+  let py = '<span class="dim">name: ' + esc(appSnake()) + "\n\ndependencies:\n" + c.baseDeps.map((d) => "  " + esc(d)).join("\n") + "\n</span>";
+  for (const d of deps) py += '<span class="add">+&nbsp;' + esc(d) + "\n</span>";
+  $("pubspecOut").innerHTML = py;
+
+  $("stepsOut").innerHTML = steps.length
+    ? steps.map((s) => "<li><span>" + esc(s.label) + '</span><span class="tag ' + s.kind + '">' + s.kind + "</span></li>").join("")
+    : '<li><span class="dim">No setup steps — the core template runs offline.</span></li>';
+  showProblems(problems());
+}
+
+function showPane(name) {
+  document.querySelectorAll("#tabs button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.pane === name)));
+  document.querySelectorAll(".pane").forEach((p) => (p.hidden = p.dataset.pane !== name));
+}
+
+// ---- Generation ----
+function setMsg(text, isError = false) {
+  $("msg").textContent = text;
+  $("msg").classList.toggle("err", isError);
+}
+
+function logLine(line) {
+  const cls = line.startsWith("✗") ? "err" : "add";
+  $("logOut").innerHTML += '<span class="' + cls + '">' + esc(line) + "</span>\n";
+  $("logOut").parentElement.scrollTop = 1e9;
+}
+
+async function generate() {
+  const p = problems();
+  if (Object.keys(p).length) return showProblems(p);
+  const body = {
+    appName: $("appName").value.trim(),
+    packageId: packageId(),
+    description: $("description").value.trim(),
+    modules: Object.fromEntries(modules().map((m) => [m.id, !!state.selected[m.id]])),
+    outParent: $("outParent").value.trim(),
+    folderName: folderName(),
+    gate: document.querySelector('input[name="gate"]:checked').value,
+    zip: $("zip").checked,
+  };
+  setMsg("");
+  let started;
+  try {
+    started = await api("generate", { method: "POST", body: JSON.stringify(body) });
+  } catch (e) {
+    return setMsg(e.message, true);
+  }
+  state.job = started.jobId;
+  $("form").inert = true;
+  $("logTab").hidden = false;
+  $("logOut").textContent = "";
+  showPane("log");
+  showProblems(problems());
+  setMsg(body.gate === "none" ? "Generating…" : "Generating and checking — this takes a minute or two…");
+  const events = new EventSource("/api/jobs/" + state.job + "/events?t=" + encodeURIComponent(TOKEN));
+  events.addEventListener("line", (e) => logLine(JSON.parse(e.data)));
+  events.addEventListener("end", (e) => { events.close(); finish(JSON.parse(e.data)); });
+  events.onerror = () => { events.close(); if (state.job) setMsg("Lost contact with the setup server — is it still running?", true); };
+}
+
+function finish(result) {
+  state.result = result;
+  if (result.state === "done") {
+    setMsg("Done. Your app is at " + result.outDir);
+    $("idleActions").hidden = true;
+    $("doneActions").hidden = false;
+    $("downloadZip").hidden = !result.hasZip;
+  } else {
+    setMsg("Generation failed — see Progress for the failing step." +
+      (result.stagingPath ? " The work-in-progress copy is kept at " + result.stagingPath + "." : "") +
+      " Adjust and try again.", true);
+    state.job = null;
+    $("form").inert = false;
+    showProblems(problems());
+  }
+}
+
+function runCommand() {
+  return 'cd "' + state.result.outDir + '"\nflutter pub get\nflutter run --flavor dev -t lib/main_dev.dart';
+}
+function aiPrompt() {
+  return "I just generated a Flutter app from the CRAFT template at " + state.result.outDir + ". " +
+    "Read CLAUDE.md and README.md first — they describe the architecture rules (clean architecture, " +
+    "Riverpod codegen, Result types, colors and spacing from app_colors.dart / app_constants.dart). " +
+    "Then run flutter pub get and flutter run --flavor dev -t lib/main_dev.dart, and tell me what you see.";
+}
+async function copy(text, label) {
+  try { await navigator.clipboard.writeText(text); setMsg(label + " copied."); }
+  catch { setMsg(text); }
+}
+
+// ---- Wiring ----
+$("generate").addEventListener("click", generate);
+$("openFolder").addEventListener("click", () => api("jobs/" + state.job + "/open", { method: "POST" }).catch((e) => setMsg(e.message, true)));
+$("downloadZip").addEventListener("click", () => { location.href = "/api/jobs/" + state.job + "/zip?t=" + encodeURIComponent(TOKEN); });
+$("copyRun").addEventListener("click", () => copy(runCommand(), "Run command"));
+$("copyPrompt").addEventListener("click", () => copy(aiPrompt(), "AI prompt"));
+$("again").addEventListener("click", () => {
+  state.job = null; state.result = null; state.folderTouched = false;
+  $("form").inert = false; $("idleActions").hidden = false; $("doneActions").hidden = true;
+  $("logTab").hidden = true; showPane("files"); setMsg(""); render();
+});
+$("pkgEdit").addEventListener("click", () => {
+  state.pkgTouched = true; $("packageId").value = $("pkgOut").textContent;
+  $("pkgView").hidden = true; $("pkgEditor").hidden = false; $("packageId").focus();
+});
+$("folderName").addEventListener("input", () => { state.folderTouched = true; render(); });
+for (const id of ["appName", "org", "description", "packageId", "outParent"]) $(id).addEventListener("input", render);
+document.querySelectorAll("#tabs button").forEach((b) => b.addEventListener("click", () => showPane(b.dataset.pane)));
+document.querySelectorAll("#presets .chip").forEach((chip) => chip.addEventListener("click", () => {
+  const preset = chip.dataset.preset;
+  for (const m of modules()) state.selected[m.id] = preset === "all" || (preset === "firebase" && m.id === "firebase");
+  renderModules(); render();
+}));
+
+function serverDown() {
+  $("status").classList.add("down");
+  $("statusText").textContent = "Server stopped";
+  $("banner").textContent = "The setup server is not running. In a terminal at the template folder, run: dart run tool/setup_ui.dart";
+  $("banner").classList.add("show");
+}
+setInterval(() => api("ping").catch(serverDown), 60000);
+
+(async () => {
+  try {
+    state.catalogue = await api("catalogue");
+  } catch (e) {
+    $("moduleList").innerHTML = '<p class="err">' + esc(e.status === 401
+      ? "This page needs the link printed in the terminal (it carries a one-time key)."
+      : "Could not load modules: " + e.message) + "</p>";
+    if (e.status !== 401) serverDown();
+    return;
+  }
+  state.sep = state.catalogue.separator;
+  for (const m of modules()) state.selected[m.id] = true;
+  $("outParent").value = state.catalogue.outParent;
+  renderModules();
+  render();
+})();
+</script>
+</body>
+</html>

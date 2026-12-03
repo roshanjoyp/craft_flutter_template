@@ -1,5 +1,6 @@
 /// CLI entry point:
-///   dart run craft_generator:generate --config c.json --out app.zip
+///   dart run craft_generator:generate --config c.json
+///       (--out app.zip | --out-dir ../my_app | both)
 ///       [--template-root DIR] [--gate none|analyze|test] [--keep-staging]
 library;
 
@@ -13,6 +14,7 @@ import 'package:path/path.dart' as p;
 void main(List<String> args) {
   String? configPath;
   String? outPath;
+  String? outDir;
   String? templateRoot;
   var gate = GateLevel.analyze;
   var keepStaging = false;
@@ -23,6 +25,8 @@ void main(List<String> args) {
         configPath = args[++i];
       case '--out':
         outPath = args[++i];
+      case '--out-dir':
+        outDir = args[++i];
       case '--template-root':
         templateRoot = args[++i];
       case '--gate':
@@ -34,10 +38,11 @@ void main(List<String> args) {
         exit(64);
     }
   }
-  if (configPath == null || outPath == null) {
+  if (configPath == null || (outPath == null && outDir == null)) {
     stderr.writeln(
       'Usage: dart run craft_generator:generate --config c.json '
-      '--out app.zip [--template-root DIR] [--gate none|analyze|test] '
+      '(--out app.zip | --out-dir DIR) [--template-root DIR] '
+      '[--gate none|analyze|test] '
       '[--keep-staging]',
     );
     exit(64);
@@ -68,6 +73,7 @@ void main(List<String> args) {
     config,
     templateRoot: root,
     outPath: outPath,
+    outDir: outDir,
     gate: gate,
     keepStaging: keepStaging,
   );

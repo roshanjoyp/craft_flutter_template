@@ -1,5 +1,42 @@
-/// pubspec.yaml dependency and checklist.yaml item pruning.
+/// Module subtraction: owned-file deletion, pubspec dependency and
+/// checklist.yaml item pruning.
 library;
+
+import 'dart:io';
+
+import 'package:glob/glob.dart';
+import 'package:path/path.dart' as p;
+
+import 'module_registry.dart';
+
+/// Deletes every file under [staging] owned by [module] and returns the
+/// count. Each owned glob must match at least one file — a miss means
+/// the registry drifted from the template, which is a generation error.
+int deleteModuleFiles(Directory staging, ModuleDefinition module) {
+  var deleted = 0;
+  for (final pattern in module.ownedPaths) {
+    final glob = Glob(pattern);
+    var matched = 0;
+    for (final entity in staging.listSync(
+      recursive: true,
+      followLinks: false,
+    )) {
+      if (entity is! File) continue;
+      if (glob.matches(p.relative(entity.path, from: staging.path))) {
+        entity.deleteSync();
+        matched++;
+      }
+    }
+    if (matched == 0) {
+      throw StateError(
+        'module "${module.id}": glob "$pattern" matched no files — '
+        'registry out of date?',
+      );
+    }
+    deleted += matched;
+  }
+  return deleted;
+}
 
 /// Removes single-line dependency entries named in [deps] from
 /// [pubspecSource]. Every name must be found — a miss means the

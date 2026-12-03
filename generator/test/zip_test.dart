@@ -50,4 +50,23 @@ void main() {
     final main = archive.firstWhere((f) => f.name == 'lib/main.dart');
     expect(String.fromCharCodes(main.readBytes()!), 'void main() {}\n');
   });
+
+  test('copyProjectTree writes the same non-denied set as the zip', () {
+    final target = Directory(
+      p.join(root.path, '..', '${p.basename(root.path)}_out'),
+    );
+    addTearDown(() => target.deleteSync(recursive: true));
+    copyProjectTree(root, target);
+
+    final names = {
+      for (final f in target.listSync(recursive: true).whereType<File>())
+        p.relative(f.path, from: target.path),
+    };
+    expect(names, {'lib/main.dart', 'pubspec.yaml'});
+    expect(
+      () => copyProjectTree(root, target),
+      throwsStateError,
+      reason: 'must refuse to write into an existing folder',
+    );
+  });
 }

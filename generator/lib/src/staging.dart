@@ -24,8 +24,14 @@ const Set<String> kDenyDirNames = {
   'ephemeral',
 };
 
-/// Root-relative paths never copied (product-internal material).
-const Set<String> kDenyRootPaths = {'docs/planning'};
+/// Root-relative paths never copied: template-internal material that
+/// means nothing inside a generated app.
+const Set<String> kDenyRootPaths = {
+  'docs/planning',
+  'docs/design',
+  'tool/setup_ui.dart',
+  'CHANGELOG.md',
+};
 
 /// File names never copied.
 const Set<String> kDenyFileNames = {'custom_lint.log', '.DS_Store'};
@@ -52,6 +58,23 @@ void copyTemplate(Directory root, Directory staging) {
     final target = File(p.join(staging.path, relative));
     target.parent.createSync(recursive: true);
     entity.copySync(target.path);
+  }
+}
+
+/// Copies every non-denied file under [staging] into the new folder
+/// [target], which must not exist yet.
+void copyProjectTree(Directory staging, Directory target) {
+  if (target.existsSync()) {
+    throw StateError('output folder already exists: ${target.path}');
+  }
+  target.createSync(recursive: true);
+  for (final entity in staging.listSync(recursive: true)) {
+    if (entity is! File) continue;
+    final rel = p.relative(entity.path, from: staging.path);
+    if (isDenied(rel)) continue;
+    final out = File(p.join(target.path, rel));
+    out.parent.createSync(recursive: true);
+    entity.copySync(out.path);
   }
 }
 

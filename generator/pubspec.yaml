@@ -1,6 +1,6 @@
 name: craft_generator
 description: >-
-  Composes buyer-specific zips of the CRAFT Flutter template: selects
+  Composes app-specific projects from the CRAFT Flutter template: selects
   modules, strips generation markers, renames, verifies, and packages.
 publish_to: "none"
 version: 0.1.0
