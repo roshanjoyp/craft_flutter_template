@@ -5,24 +5,27 @@ boilerplate. Clean architecture, Riverpod codegen, and a stub-first module
 system: everything compiles and runs on day one with **zero external
 setup** — then you flip on Firebase, payments, or push when you're ready.
 
-> Rename it in one command, verify your setup with a doctor CLI and an
-> in-app status screen, and follow a written guide for every step from
-> "clone" to "store listing".
+> Pick your modules on a local setup page, generate a project containing
+> only what you chose, verify your setup with a doctor CLI and an in-app
+> status screen, and follow a written guide for every step from "clone" to
+> "store listing". Free and open source (MIT).
 
-<!-- TODO(listing): hero screenshot / GIF strip goes here -->
+<!-- TODO(readme): screenshot of the setup page (`dart run tool/setup_ui.dart`) -->
 
 ## Feature matrix
 
 | Area | What you get |
 | :--- | :--- |
+| Setup | Local setup page (`dart run tool/setup_ui.dart`) and `craft_generator` CLI: name the app, pick modules, get a renamed project with unused modules removed and `flutter analyze` run; all 12 valid module combinations are compile-verified |
 | Architecture | Clean architecture per feature (presentation / domain / data), `Result`-based error contract, no logic in widgets |
 | State | Riverpod 3 with code generation, provider-override pattern for swapping stub ↔ real implementations |
-| Navigation | go_router with startup redirect + onboarding flow wired in |
+| Navigation | go_router with startup redirect (first-run onboarding hook included) |
 | Theming | Design tokens (`AppColors`, `AppConstants`), Material 3 dark + light themes, themed core widget set, golden tests |
-| Services | Logging, crash reporting, analytics, connectivity, permissions, secure storage, push, HTTP network client — interface + stub + real impl each |
+| Services | Logging, crash reporting, analytics, connectivity, permissions, secure storage, push, app-update check, HTTP network client — interface + stub + real impl each |
 | Firebase module | Auth (email / Google / Apple / anonymous), Firestore example feature, Crashlytics, Analytics; flavor-aware dev/staging/prod options |
 | Paywall module | RevenueCat subscriptions behind an entitlement, stub-first so the paywall screen works offline |
-| Push module | FCM tokens, foreground/background handlers, notification-tap deep links |
+| Push module | FCM tokens, foreground/background handlers, notification-tap deep links (requires Firebase) |
+| Onboarding module | Three-page first-run flow with persisted seen-state, wired into the startup redirect |
 | Verification | `tool/doctor.dart` static checks, debug-only Setup Status screen (runtime checks), git-tracked production-readiness checklist |
 | Docs | `guide/` walkthroughs + full architecture/setup reference in `docs/` |
 | Tests | 182 unit/widget/golden tests (74% line coverage) with reusable override patterns |
@@ -79,7 +82,7 @@ launcher label, so all three environments install side by side. Desktop
 and web have no flavor concept — plain `flutter run` uses the
 development default in `lib/main.dart`.
 
-Then check where you stand:
+Inside your new app, check where you stand:
 
 ```bash
 dart run tool/doctor.dart
@@ -157,7 +160,7 @@ the exact folder layout, codegen, routing, and test pattern.
 
 ## Requirements
 
-- Flutter 3.41+ (stable) / Dart 3.10+
+- Flutter 3.41+ (stable) / Dart 3.10.7+
 - Platform toolchains for the targets you ship (Xcode, Android SDK, …)
 
 ## Contributing
@@ -165,7 +168,10 @@ the exact folder layout, codegen, routing, and test pattern.
 Issues and pull requests are welcome. Before opening a PR, run
 `flutter analyze`, `flutter test`, and, if you touched module wiring,
 `cd generator && dart test && dart run craft_generator:verify_matrix
---tier quick`. Read [CLAUDE.md](CLAUDE.md) for the project conventions.
+--tier quick`. Golden tests run on macOS only (they are skipped
+elsewhere); after an intentional visual change, regenerate them with
+`flutter test --update-goldens test/goldens`. Read [CLAUDE.md](CLAUDE.md)
+for the project conventions.
 
 ## License
 
